@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="李羽裳（yeye）的个人主页。中山大学天体物理研究生，喜欢用统计和机器学习方法探索科学问题。">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>yeye · 个人主页</title>
+  <link rel="icon" href="samoyed.jpg" type="image/jpeg">
+  <link rel="alternate" href="en.html" hreflang="en">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#about">跳到正文</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="yeye，返回首页"><span class="mark" aria-hidden="true">✦</span>yeye<span class="wordmark-dot">.</span></a>
+      <nav aria-label="主页导航">
+        <a href="#about">关于我</a>
+        <a href="#research">研究项目</a>
+        <a class="language" href="en.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about" aria-labelledby="intro-title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1 id="intro-title"><span class="greeting">你好，我是</span><span class="name" lang="en">yeye<span>.</span></span></h1>
+          <p class="affiliation">李羽裳 · 中山大学天体物理研究生</p>
+          <div class="bio">
+            <p>谢谢你来这里坐坐。我对 <span lang="en">AI for Science</span>（AI4S）感兴趣，喜欢用统计和机器学习方法探索科学问题。</p>
+            <p>研究之外，爱猫猫狗狗、花花草草，也爱唱唱跳跳、吃吃喝喝。看比赛，给拜仁慕尼黑和 BLG_LOL 加油。打游戏，喜欢明日方舟、大乱斗和策略游戏。不晕 3D 的时候，轻魂类和动作游戏也爱玩。我还是一名光荣的业余明日方舟 COSER。</p>
+            <p>天文也好，游戏也好，想到什么都欢迎来聊。</p>
+            <p class="farewell">万水千山，总有相逢之日。</p>
+          </div>
+          <div class="hero-links">
+            <a class="button" href="#research">浏览研究项目</a>
+            <a class="button button-secondary" href="https://github.com/Lyc-yeye">GitHub · @Lyc-yeye</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <span class="orbit" aria-hidden="true"></span>
+          <span class="star star-gold" aria-hidden="true">✦</span>
+          <span class="star star-blue" aria-hidden="true">✧</span>
+          <div class="portrait-frame">
+            <img src="samoyed.jpg" width="960" height="960" alt="戴着蓝色领巾、抬爪打招呼的手绘萨摩耶" fetchpriority="high">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <h2 id="research-title">研究项目</h2>
+        <div class="cards">
+          <section class="card" aria-labelledby="galaxies-title">
+            <div class="card-art art-survey" aria-hidden="true">
+              <span class="survey-icon"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h3 id="galaxies-title">星系</h3>
+              <p>研究星系的恒星形成和形态结构，也探索巡天图像的超分辨率。</p>
+              <details>
+                <summary>查看成果<span class="sr-only">（星系）</span></summary>
+                <div class="results"><p>成果待补</p></div>
+              </details>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="agn-title">
+            <div class="card-art art-spectrum" aria-hidden="true">
+              <span class="spectrum-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h3 id="agn-title">活动星系核（AGN）</h3>
+              <p>用巡天光谱识别一型活动星系核，研究它们的发射线和吸收线。</p>
+              <details>
+                <summary>查看成果<span class="sr-only">（活动星系核）</span></summary>
+                <div class="results">
+                  <article>
+                    <h4>Paper I · DESI 低红移一型活动星系核样本</h4>
+                    <p class="paper-status">ApJS 已接收</p>
+                    <p><strong class="abstract-label">摘要概述</strong>研究从 DESI DR1 选出 114,754 个低红移一型活动星系核，比较了两种宽线拟合方法。宽线轮廓的选择会影响黑洞质量和吸积率的估计。两种方法都支持连续的吸积状态序列，窄线塞弗特 1 型星系位于高吸积率一端。</p>
+                    <a class="paper-link" href="https://arxiv.org/abs/2610.13218">在 arXiv 阅读论文和原文摘要</a>
+                  </article>
+                  <article>
+                    <h4>Paper II · 宽 Hβ 分类、发射线回归与巴尔默吸收筛查</h4>
+                    <p class="paper-status">Li 等，2026 · 已投稿</p>
+                    <a class="paper-link" href="https://github.com/Lyc-yeye/agn-type1-probability-pipeline/blob/main/CITATION.cff">查看 Paper II 引用信息</a>
+                  </article>
+                  <a class="resource-link" href="#agn-probability-model">查看公开概率模型</a>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="theory-title">
+            <div class="card-art art-image" aria-hidden="true">
+              <span class="image-icon"><i></i><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h3 id="theory-title">理论物理</h3>
+              <p>用物理信息神经网络（PINN）研究全息纠缠熵与边界几何的关系。</p>
+              <details>
+                <summary>查看成果<span class="sr-only">（理论物理）</span></summary>
+                <div class="results"><p>成果待补</p></div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="public-projects" id="public-projects" aria-labelledby="public-projects-title">
+      <div class="wrap">
+        <h2 id="public-projects-title">公开项目</h2>
+        <div class="cards">
+          <article class="card card-body" id="agn-probability-model">
+            <h3>一型 AGN 两阶段概率分类模型</h3>
+            <p>从 DESI 光谱中识别宽 Hβ，再为通过筛选的光谱给出窄线与宽线塞弗特 1 型分类评分。公开仓库提供推理代码和预训练权重。</p>
+            <p class="project-context">Paper I 附录 C 简述了宽 Hβ 分类。Paper II 是后续的方法论文。</p>
+            <div class="project-links">
+              <a class="resource-link" href="https://github.com/Lyc-yeye/agn-type1-probability-pipeline">模型仓库</a>
+              <a class="resource-link" href="https://arxiv.org/abs/2610.13218">Paper I 预印本</a>
+              <a class="resource-link" href="https://github.com/Lyc-yeye/agn-type1-probability-pipeline/blob/main/CITATION.cff">Paper II 引用信息</a>
+            </div>
+          </article>
+          <article class="card card-body">
+            <h3 lang="en">Snapshot Explorer</h3>
+            <p>一个用于宇宙学模拟的 Windows 工具。可以按红移查找 IllustrisTNG、Illustris、EAGLE 和 SIMBA 的快照，也可以导入观测数据，与模拟结果一起绘图比较。</p>
+            <a class="resource-link" href="https://github.com/Lyc-yeye/snapshot-explorer">在 GitHub 查看项目</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-name"><span aria-hidden="true">✦</span> yeye</span>
+      <a href="#top">回到顶部</a>
+    </div>
+  </footer>
+</body>
+</html>
