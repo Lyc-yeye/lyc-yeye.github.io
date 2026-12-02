@@ -33,6 +33,7 @@ nav a:hover, .footer a:hover { color: var(--blue); text-decoration: underline; t
 .language:hover { background: #eaf2fa; text-decoration: none; }
 
 .hero {
+  overflow-x: clip;
   background:
     radial-gradient(ellipse at 77% 42%, #e8f1fb 0%, transparent 50%),
     radial-gradient(circle, #cad8e8 0.8px, transparent 1px) 3px 4px / 23px 23px,
