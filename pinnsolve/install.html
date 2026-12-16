@@ -1,26 +1,29 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PINNSOLVE · Python 使用指南</title>
 <style>body{margin:0;background:#f3f8fa;color:#162d42;font:17px/1.78 system-ui,"Microsoft YaHei",sans-serif}main{max-width:810px;margin:auto;padding:5vh 5vw 10vh}nav{display:flex;gap:24px;flex-wrap:wrap}a{color:#066959;font-weight:600;text-underline-offset:4px}h1{font-size:clamp(30px,5vw,48px);line-height:1.2}h2{margin-top:1.6em}pre{background:#102738;color:#e4fff9;padding:16px 20px;border-radius:12px;overflow:auto;font:15px/1.7 Consolas,monospace}section{border-top:1px solid #c4d1d5;margin-top:36px}small{color:#466578}</style></head><body><main>
 <nav><a href="../#pinnsolve">yeye · 主页</a><a href="./">算例馆</a><a href="#en">English</a></nav>
-<h1>PINNSOLVE Client</h1><small>0.1.0　/　Python ≥ 3.10　/　Windows · macOS · Linux</small>
-<p>用一个安装包浏览 11 条理论物理与 45 条流体记录，其中包含参数变体和同一演化的不同观测。每条记录提供采样曲线、指标和验证范围。安装和离线查询不需要 GPU 或账号。</p>
-<a href="pinnsolve_client-0.1.0-py3-none-any.whl" download>下载 wheel</a>　<a href="pinnsolve_client-0.1.0-py3-none-any.whl.sha256">SHA-256</a>
-<h2>安装与更新</h2><p>在终端中运行下面的命令。也可以下载后将网址替换为本地 wheel 路径。请使用完整包名，以免装到同名项目。</p>
-<pre>python -m pip install "https://lyc-yeye.github.io/pinnsolve/pinnsolve_client-0.1.0-py3-none-any.whl#sha256=7a634dfd9f91c3f3c86a2d7ad969f527848daf716ba59ffaea19f4af8be80d2d"</pre>
-<p>升级到主页提供的最新版时，使用项目专属目录。</p>
-<pre>python -m pip install -U --no-index --find-links https://lyc-yeye.github.io/pinnsolve/wheels/ pinnsolve-client</pre>
-<h2>第一次使用</h2>
-<pre>python -m pinnsolve_client --domain fluid
-python -m pinnsolve_client ringdown --csv ringdown.csv</pre>
-<pre>import pinnsolve_client as ps
+<h1>pinnsolve</h1><small>Windows x64　/　CPython 3.11　/　CPU</small>
+<p>在本机给出方程、计算域和边界条件，求解后保存模型并查询指定坐标。求解过程可离线运行。算例馆展示不同版本的历史结果，部分算例仅供回放。</p>
+<p><strong>Windows 版正在分领域验收，暂不提供公开安装包。</strong> 如需参与内测，请在邮件中说明 Python 版本、研究方向和想验证的问题。</p><p><a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE%20Windows">申请内测</a></p>
+<p>PyPI 上有其他作者的同名项目。请使用本项目提供的 wheel 文件，不要通过包名直接从公共索引安装。</p>
+<h2>一个总库，两个领域入口</h2>
+<pre>import pinnsolve as ps
+from pinnsolve import tp, fm
 
-wave = ps.load("sedov_standard")
-print(wave.description, wave.metrics)
-print(wave.series["x"], wave.series["y"])
-print(wave.points[:3])
-# 可选绘图，先安装 matplotlib
-# wave.plot().figure.savefig("sedov.png")</pre>
-<p>曲线可能显示截面、物理量或误差。相对误差以比值存储。verified 表示相应版本通过该项范围内的历史检验，limited 表示证据有限。下载包不包含训练程序或权重。</p>
-<h2>提交新方程与领域合作</h2>
-<p>客户端提供授权接口，计算服务尚未公开开放。获得服务地址和个人令牌后才可提交新 PDE。离线浏览不会上传任何数据。欢迎材料力学、石油工程、地球物理及其他领域的合作者提供公开基准和验证需求，请勿发送机密资料或令牌。</p>
+# 查看两个可编辑的方程配置
+print(tp.example("tov"))
+print(fm.example("couette"))</pre>
+<p>理论物理使用 <code>pinnsolve.tp</code>，流体力学使用 <code>pinnsolve.fm</code>。也可以直接导入 <code>pinnsolve_tp</code> 或 <code>pinnsolve_fm</code>。这些入口随同一个安装包提供。</p>
+<h2>本地求解示例</h2>
+<pre>import pinnsolve as ps
+
+problem = ps.example("couette")
+problem["equations"] = ["D(u,t)=0.08*D(u,y,2)"]
+model = ps.solve(problem)
+print(model.report)
+saved = ps.load(model.directory)
+print(saved.predict([[0.25, 0.1]]))</pre>
+<p>当前包括正半径恒星内部、静态极小面和部分黏性流动等问题。模型收敛标记反映内部判据，精度需独立核对。波动方程目前只保留接口。</p>
+<h2>合作邀约</h2>
+<p>欢迎材料力学、石油工程、地球物理等领域的伙伴提供公开基准和可核验的研究问题。请勿发送机密数据。</p>
 <a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE">liysh96@mail2.sysu.edu.cn</a>
-<section id="en" lang="en"><h2>Installation and collaboration</h2><p>Use the first pip command above for a hash-checked installation on Python 3.10 or later. The second command upgrades from this project's wheel directory. The client reads 56 historical records offline. Use the CLI to export CSV files, or install matplotlib for plots. Multiple records may describe one simulation. Six records have limited validation.</p><p>Submitting new equations requires separate access to a computing service. Public compute is not yet available. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. <a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE">Contact me</a> with a benchmark or a validation question.</p></section><small>© 2026 PINNSOLVE · All rights reserved.</small></main></body></html>
+<section id="en" lang="en"><h2>Local Python library</h2><p>One Windows x64 package for Python 3.11, with <code>pinnsolve.tp</code> for theoretical physics and <code>pinnsolve.fm</code> for fluid mechanics. The examples above use local CPU computation. The gallery includes historical observations outside the supported scope.</p><p>The Windows build is undergoing validation. <a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE%20Windows">Request early access</a> and describe your research problem.</p><p>The similarly named project on PyPI is unrelated. Use only the wheel provided by this project.</p></section><small>© 2026 PINNSOLVE · All rights reserved.</small></main></body></html>
