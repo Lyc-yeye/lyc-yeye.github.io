@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PINNSOLVE · Python 使用指南</title>
+<style>body{margin:0;background:#f3f8fa;color:#162d42;font:17px/1.78 system-ui,"Microsoft YaHei",sans-serif}main{max-width:810px;margin:auto;padding:5vh 5vw 10vh}nav{display:flex;gap:24px;flex-wrap:wrap}a{color:#066959;font-weight:600;text-underline-offset:4px}h1{font-size:clamp(30px,5vw,48px);line-height:1.2}h2{margin-top:1.6em}pre{background:#102738;color:#e4fff9;padding:16px 20px;border-radius:12px;overflow:auto;font:15px/1.7 Consolas,monospace}section{border-top:1px solid #c4d1d5;margin-top:36px}small{color:#466578}</style></head><body><main>
+<nav><a href="../#pinnsolve">yeye · 主页</a><a href="./">算例馆</a><a href="#en">English</a></nav>
+<h1>PINNSOLVE Client</h1><small>0.1.0　/　Python ≥ 3.10　/　Windows · macOS · Linux</small>
+<p>用一个安装包浏览 11 条理论物理与 45 条流体记录，其中包含参数变体和同一演化的不同观测。每条记录提供采样曲线、指标和验证范围。安装和离线查询不需要 GPU 或账号。</p>
+<a href="pinnsolve_client-0.1.0-py3-none-any.whl" download>下载 wheel</a>　<a href="pinnsolve_client-0.1.0-py3-none-any.whl.sha256">SHA-256</a>
+<h2>安装与更新</h2><p>在终端中运行下面的命令。也可以下载后将网址替换为本地 wheel 路径。请使用完整包名，以免装到同名项目。</p>
+<pre>python -m pip install "https://lyc-yeye.github.io/pinnsolve/pinnsolve_client-0.1.0-py3-none-any.whl#sha256=7a634dfd9f91c3f3c86a2d7ad969f527848daf716ba59ffaea19f4af8be80d2d"</pre>
+<p>升级到主页提供的最新版时，使用项目专属目录。</p>
+<pre>python -m pip install -U --no-index --find-links https://lyc-yeye.github.io/pinnsolve/wheels/ pinnsolve-client</pre>
+<h2>第一次使用</h2>
+<pre>python -m pinnsolve_client --domain fluid
+python -m pinnsolve_client ringdown --csv ringdown.csv</pre>
+<pre>import pinnsolve_client as ps
+
+wave = ps.load("sedov_standard")
+print(wave.description, wave.metrics)
+print(wave.series["x"], wave.series["y"])
+print(wave.points[:3])
+# 可选绘图，先安装 matplotlib
+# wave.plot().figure.savefig("sedov.png")</pre>
+<p>曲线可能显示截面、物理量或误差。相对误差以比值存储。verified 表示相应版本通过该项范围内的历史检验，limited 表示证据有限。下载包不包含训练程序或权重。</p>
+<h2>提交新方程与领域合作</h2>
+<p>客户端提供授权接口，计算服务尚未公开开放。获得服务地址和个人令牌后才可提交新 PDE。离线浏览不会上传任何数据。欢迎材料力学、石油工程、地球物理及其他领域的合作者提供公开基准和验证需求，请勿发送机密资料或令牌。</p>
+<a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE">liysh96@mail2.sysu.edu.cn</a>
+<section id="en" lang="en"><h2>Installation and collaboration</h2><p>Use the first pip command above for a hash-checked installation on Python 3.10 or later. The second command upgrades from this project's wheel directory. The client reads 56 historical records offline. Use the CLI to export CSV files, or install matplotlib for plots. Multiple records may describe one simulation. Six records have limited validation.</p><p>Submitting new equations requires separate access to a computing service. Public compute is not yet available. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. <a href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE">Contact me</a> with a benchmark or a validation question.</p></section><small>© 2026 PINNSOLVE · All rights reserved.</small></main></body></html>
