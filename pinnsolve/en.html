@@ -3,7 +3,7 @@
 <div class="nav"><a href="gallery-en.html">Gallery</a><a href="en.html#examples">Examples</a><a href="en.html#install">Download</a><a href="en.html#join">Collaborate</a></div><a class="lang" id="lang" href="index.html">中文</a></nav></header>
 <main>
  <section class="hero"><div class="wrap split">
- <div><small>PYTHON　/　WINDOWS x64　·　0.2.0rc3</small><h1>PINNSOLVE</h1>
+ <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　0.2.0rc3</small><h1>PINNSOLVE</h1>
  <h2>Solve PDEs locally with Python</h2>
  <p>Specify equations and conditions, solve, then query points in your domain. Explore results, references and errors from theoretical physics and fluid mechanics.</p>
  <div class="line"><a class="cta" href="gallery-en.html">Explore all 56 records　→</a><a class="btn" href="#install">Download ↓</a></div>
@@ -19,13 +19,23 @@
  <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">Copy code</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">Full example ↗</a></div>
  <div class="result"><small>ANALYTICAL REFERENCE</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
- <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><h2>Releases and installation</h2>
+ <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>Releases and installation</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac (untested) & Linux ↓</a></div>
  <div class="paper"><div class="line"><h3>0.2.0rc3　·　Windows x64</h3><small>RELEASE CANDIDATE</small></div>
  <p>64-bit CPython 3.11+. Installation, import and core loading checked on 3.11–3.15. Later versions are unverified. Some archived research cases are outside this release’s scope.</p>
  <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">↓ Full ZIP · 58.7 MB</a><a class="btn" href="downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">↓ Wheel · 58.4 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
  <p>Extract the ZIP. In that folder run these commands using the same interpreter you select in your editor.</p><pre>python install_here.py
 python 01_heat.py</pre></div>
- <div class="line pending"><b>Next release</b>Not released</div><div class="line pending"><b>Earlier versions</b>No other public releases</div></section>
+ <div class="paper" id="portable" style="margin-top:24px">
+<div class="line"><h3>0.2.0rc3　·　macOS / Linux</h3><small>PORTABLE PREVIEW</small></div>
+<p>For macOS 11+ or Linux x86_64 with glibc 2.17+. Use a standard 64-bit CPython 3.11+ with the GIL. Installation and import checked only on Ubuntu via WSL with Python 3.12.3.</p>
+<div class="line pending"><div class="line"><b>macOS · Apple Silicon (M1+)</b><span class="pill limited">Untested</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_arm64.whl" aria-label="macOS · Apple Silicon (M1+) wheel">↓ Wheel · 1.0 MB</a></div>
+<div class="line pending"><div class="line"><b>macOS · Intel x64</b><span class="pill limited">Untested</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_x86_64.whl" aria-label="macOS · Intel x64 wheel">↓ Wheel · 1.0 MB</a></div>
+<div class="line pending"><div class="line"><b>Linux · x86_64</b><span class="pill limited">Install and import verified · Solver untested</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-manylinux_2_17_x86_64.whl" aria-label="Linux · x86_64 wheel">↓ Wheel · 1.0 MB</a></div>
+
+<div class="line links" style="margin-top:22px"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc3-macOS-Linux-preview.zip">↓ Mac and Linux ZIP · 3.1 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a></div>
+<p>Extract the ZIP and run the command below from its folder. The installer selects the wheel for your Python. Missing NumPy or SciPy dependencies require internet access. The check covers imports and the catalog only.</p>
+<pre>python3 install_here.py</pre></div>
+<div class="line pending"><b>Next release</b>Not released</div><div class="line pending"><b>Earlier versions</b>No other public releases</div></section>
  <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
 <footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/en.html">About yeye ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>

@@ -1,10 +1,24 @@
 # PINNSOLVE 0.2.0rc3
 
-面向理论物理与流体力学的本地 Python 求解库。使用 Windows x64 与 64 位 Python 3.11 及以上版本。3.11 至 3.15 已验证安装和核心加载。后续版本尚未验证。
+面向理论物理与流体力学的本地 Python 求解库。Windows x64 提供独立运行时。macOS 两种架构待测试，Linux x64 已验证安装和导入，数值求解待测试。
 
 [GitHub 独立仓库](https://github.com/Lyc-yeye/PINNSOLVE) · [项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [三维剖切](https://lyc-yeye.github.io/pinnsolve/flow.html) · [涡流和方腔](https://lyc-yeye.github.io/pinnsolve/vortices.html) · [激波反射](https://lyc-yeye.github.io/pinnsolve/mach.html) · [English](https://lyc-yeye.github.io/pinnsolve/en.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
 
-## 安装
+## macOS 与 Linux 预览版
+
+[下载合并 ZIP](https://lyc-yeye.github.io/pinnsolve/downloads/PINNSOLVE-0.2.0rc3-macOS-Linux-preview.zip) · [校验清单](https://lyc-yeye.github.io/pinnsolve/downloads/SHA256SUMS.txt)
+
+| 平台 | 状态 | 单独下载 |
+| --- | --- | --- |
+| macOS 11+ · Apple Silicon | **待测试** | [arm64 wheel](https://lyc-yeye.github.io/pinnsolve/downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_arm64.whl) |
+| macOS 11+ · Intel | **待测试** | [x86_64 wheel](https://lyc-yeye.github.io/pinnsolve/downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_x86_64.whl) |
+| Linux x86_64 · glibc 2.17+ | Ubuntu（WSL）Python 3.12.3 已验证安装和导入，求解待测试 | [x86_64 wheel](https://lyc-yeye.github.io/pinnsolve/downloads/pinnsolve-0.2.0rc3-cp311-abi3-manylinux_2_17_x86_64.whl) |
+
+合并包解压后进入 PINNSOLVE-preview 目录，运行 `python3 install_here.py`。脚本按当前解释器的架构选择 wheel。需要标准 64 位 CPython 3.11+（启用 GIL）和 pip。缺少 NumPy 或 SciPy 时需要联网安装依赖。Mac 尚未真机验证，所有移植版均未完成数值验收。
+
+## Windows x64 快速开始
+
+Windows 版适用于 64 位 Python 3.11+，3.11 至 3.15 已验证安装和核心加载。
 
 [完整安装包](https://lyc-yeye.github.io/pinnsolve/downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip) 包含离线 wheel、安装脚本、PDF 和三个示例。可通过 [SHA256 清单](https://lyc-yeye.github.io/pinnsolve/downloads/SHA256SUMS.txt) 核对文件。请从本站下载，避免从其他索引安装同名项目。
 

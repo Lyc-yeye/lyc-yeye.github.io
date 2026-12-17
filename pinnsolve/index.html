@@ -3,7 +3,7 @@
 <div class="nav"><a href="gallery.html">算例馆</a><a href="index.html#examples">使用示例</a><a href="index.html#install">下载</a><a href="index.html#join">合作</a></div><a class="lang" id="lang" href="en.html">English</a></nav></header>
 <main>
  <section class="hero"><div class="wrap split">
- <div><small>PYTHON　/　WINDOWS x64　·　0.2.0rc3</small><h1>PINNSOLVE</h1>
+ <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　0.2.0rc3</small><h1>PINNSOLVE</h1>
  <h2>用 Python 在本地求解偏微分方程</h2>
  <p>写下方程、初值和边界条件，求解后在任意域内测点查询结果。这里收录理论物理与流体力学的历史算例、参考解和误差记录。</p>
  <div class="line"><a class="cta" href="gallery.html">浏览全部 56 条算例　→</a><a class="btn" href="#install">下载 Python 库 ↓</a></div>
@@ -19,13 +19,23 @@
  <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">复制代码</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">完整算例代码 ↗</a></div>
  <div class="result"><small>解析参考曲线</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
- <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><h2>版本与安装</h2>
+ <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>版本与安装</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac（待测试）与 Linux ↓</a></div>
  <div class="paper"><div class="line"><h3>0.2.0rc3　·　Windows x64</h3><small>当前候选版</small></div>
  <p>64 位 CPython 3.11 及以上。3.11 至 3.15 已验证安装、导入和核心加载，更新版本待验证。历史记录包含研究版本的结果，当前包仅支持部分方程结构。</p>
  <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">↓ 完整安装包 · 58.7 MB</a><a class="btn" href="downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">↓ Wheel · 58.4 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
  <p>解压完整 ZIP，在解压目录中用目标解释器运行以下命令。VS Code 中也请选择同一解释器。</p><pre>python install_here.py
 python 01_heat.py</pre></div>
- <div class="line pending"><b>下一版本</b>尚未发布</div><div class="line pending"><b>历史版本</b>暂无其他公开版本</div></section>
+ <div class="paper" id="portable" style="margin-top:24px">
+<div class="line"><h3>0.2.0rc3　·　macOS / Linux</h3><small>移植预览版</small></div>
+<p>macOS 11 及以上，或 Linux x86_64（glibc 2.17 及以上）。使用标准 64 位 CPython 3.11+，需启用 GIL。仅在 Ubuntu（WSL）的 Python 3.12.3 上验证了安装与导入。</p>
+<div class="line pending"><div class="line"><b>macOS · Apple Silicon (M1+)</b><span class="pill limited">待测试</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_arm64.whl" aria-label="macOS · Apple Silicon (M1+) wheel">↓ Wheel · 1.0 MB</a></div>
+<div class="line pending"><div class="line"><b>macOS · Intel x64</b><span class="pill limited">待测试</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-macosx_11_0_x86_64.whl" aria-label="macOS · Intel x64 wheel">↓ Wheel · 1.0 MB</a></div>
+<div class="line pending"><div class="line"><b>Linux · x86_64</b><span class="pill limited">安装和导入已验证 · 求解待测试</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc3-cp311-abi3-manylinux_2_17_x86_64.whl" aria-label="Linux · x86_64 wheel">↓ Wheel · 1.0 MB</a></div>
+
+<div class="line links" style="margin-top:22px"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc3-macOS-Linux-preview.zip">↓ Mac 与 Linux 合并包 · 3.1 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a></div>
+<p>解压后在文件夹内运行以下命令。安装脚本会为当前 Python 选择匹配的 wheel，缺少 NumPy 或 SciPy 时需要联网。安装后只检查导入和算例目录。</p>
+<pre>python3 install_here.py</pre></div>
+<div class="line pending"><b>下一版本</b>尚未发布</div><div class="line pending"><b>历史版本</b>暂无其他公开版本</div></section>
  <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
 <footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>
