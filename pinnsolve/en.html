@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Python PDE solver · PINNSOLVE</title><link rel="stylesheet" href="style.css?v=1217"></head><body>
+<header><nav class="wrap"><a class="brand" href="en.html"><svg viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg> PINNSOLVE</a>
+<div class="nav"><a href="gallery-en.html">Gallery</a><a href="en.html#examples">Examples</a><a href="en.html#install">Download</a><a href="en.html#join">Collaborate</a></div><a class="lang" id="lang" href="index.html">中文</a></nav></header>
+<main>
+ <section class="hero"><div class="wrap split">
+ <div><small>PYTHON　/　WINDOWS x64　·　0.2.0rc3</small><h1>PINNSOLVE</h1>
+ <h2>Solve PDEs locally with Python</h2>
+ <p>Specify equations and conditions, solve, then query points in your domain. Explore results, references and errors from theoretical physics and fluid mechanics.</p>
+ <div class="line"><a class="cta" href="gallery-en.html">Explore all 56 records　→</a><a class="btn" href="#install">Download ↓</a></div>
+ <p class="note">50 verified within scope and 6 limited, including variants and multiple observables.</p></div>
+ <div class="visual"><div class="line"><b>Sedov–Taylor</b><div class="fields"><button aria-pressed="true">Density</button><button aria-pressed="false">Velocity</button><button aria-pressed="false">Pressure</button></div></div>
+ <canvas width="1120" height="680" id="wave" aria-label="Sedov–Taylor"></canvas><div class="line"><button id="play" aria-label="Play">▶</button><input id="step" aria-label="t" type="range" min="1" max="80" value="60"><code id="read">t = 0.1500</code></div><div class="line note">Midplane · normalized per frame<a href="flow-en.html">Open 3D cutaway ↗</a></div></div></div></section>
+ <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>Explore the results</h2><a class="cta" href="gallery-en.html">View all 56 records →</a></div>
+ <div class="three" id="cards"></div>
+ <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>Flow in motion</h2><p>Rotate the cutaway or watch the recorded solutions.</p></div><div><a class="movie" href="flow-en.html"><small>01</small>Spherical blast and profiles<b>↗</b></a><a class="movie" href="vortices-en.html"><small>02</small>Vortex and lid-driven cavities<b>↗</b></a><a class="movie" href="mach-en.html"><small>03</small>Mach 3 reflection<b>↗</b></a></div></div></section>
+ <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>From code to curve</h2><a href="downloads/guide.pdf">User guide in Chinese · PDF ↗</a></div>
+ <p>Run the code in your local Python. The dot marks the predict query on an analytical curve. This page does not execute Python.</p>
+ <div class="tabs"><button aria-pressed="true">Heat equation</button><button aria-pressed="false">Theory · Minimal surface</button><button aria-pressed="false">Fluid · Couette</button></div>
+ <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">Copy code</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">Full example ↗</a></div>
+ <div class="result"><small>ANALYTICAL REFERENCE</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
+ </div></section>
+ <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><h2>Releases and installation</h2>
+ <div class="paper"><div class="line"><h3>0.2.0rc3　·　Windows x64</h3><small>RELEASE CANDIDATE</small></div>
+ <p>64-bit CPython 3.11+. Installation, import and core loading checked on 3.11–3.15. Later versions are unverified. Some archived research cases are outside this release’s scope.</p>
+ <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">↓ Full ZIP · 58.7 MB</a><a class="btn" href="downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">↓ Wheel · 58.4 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
+ <p>Extract the ZIP. In that folder run these commands using the same interpreter you select in your editor.</p><pre>python install_here.py
+python 01_heat.py</pre></div>
+ <div class="line pending"><b>Next release</b>Not released</div><div class="line pending"><b>Earlier versions</b>No other public releases</div></section>
+ <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
+ </main><script src="data.js"></script><script src="app.js?v=1217"></script>
+<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/en.html">About yeye ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>
+<script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>
