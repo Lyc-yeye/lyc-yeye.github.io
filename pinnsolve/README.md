@@ -2,7 +2,7 @@
 
 面向理论物理与流体力学的本地 Python 求解库。使用 Windows x64 与 64 位 Python 3.11 及以上版本。3.11 至 3.15 已验证安装和核心加载。后续版本尚未验证。
 
-[项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [动态演示](https://lyc-yeye.github.io/pinnsolve/flow.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
+[GitHub 独立仓库](https://github.com/Lyc-yeye/PINNSOLVE) · [项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [动态演示](https://lyc-yeye.github.io/pinnsolve/flow.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
 
 ## 安装
 

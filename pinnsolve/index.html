@@ -36,17 +36,17 @@
 </section>
 <div class="fog"><section class="wrap block" id="compute"><div class="label">02 / VALIDATION</div><h2>验证范围与运行资源</h2>
 <div class="checks"><div><strong>50 <small>/ 56</small></strong><h3>在各自验收范围内通过</h3><p>另有 6 条受限。记录包含参数变体及同一演化的不同观测量，不能按独立方程计数。</p></div><div><strong>3 <small>/ 3</small></strong><h3>Sedov–Taylor 原验收</h3><p>三组输入在 t = 0.05、0.10、0.15、0.20 核对波前、密度、径向速度和压力，均达到既定要求。</p></div><div><strong>5 <small>/ 5</small></strong><h3>Windows 版本兼容性</h3><p>Python 3.11 至 3.15 均完成安装、导入和核心加载检查。各版本未逐题重跑，后续版本待验证。</p></div></div>
-<section class="record"><h3>球对称波 · 增加输出时刻后的运行记录</h3><p>CPU 最多 10 个逻辑核，BLAS 单线程，禁用 GPU。表中为历史动画作业的观测值。</p>
+<section class="record"><h3>球对称波 · 增加输出时刻后的运行记录</h3><p>本次测试仅使用 CPU，最多 10 个逻辑核，BLAS 单线程。表中为历史动画作业的观测值。</p>
 <div class="table"><table><thead><tr><th>输入组</th><th>达标帧数</th><th>最大误差</th><th>观测时长</th><th>作业峰值内存</th></tr></thead><tbody><tr><td>标准组</td><td>76 / 80</td><td>1.5368%</td><td>23.04 s</td><td>58.1 MiB</td></tr><tr><td>变体组</td><td>80 / 80</td><td>0.7275%</td><td>10.22 s</td><td>57.7 MiB</td></tr><tr><td>对照组</td><td>79 / 80</td><td>1.5028%</td><td>18.52 s</td><td>58.4 MiB</td></tr></tbody></table></div>
 <p class="note">每组检查 80 个正时刻，波前和三场误差均不超过 1% 才计入达标帧。早期部分帧超限。时长取资源采样首末时间差，峰值取观测期间作业记录。实际开销随设备和问题变化。</p><a class="link" href="flow.html#accuracy">查看分场误差与验证方法 ↗</a></section></section></div>
 <section class="wrap block" id="install"><div class="label">03 / GET STARTED</div><h2>在自己的 Python 里开始</h2>
 <div class="two"><div><p>使用带 pip 的 64 位 Python 3.11 或更高版本。完整解压后，用平时运行项目的解释器执行 <code>install_here.py</code>。不需要另装 3.11 或切换环境。</p>
 <a class="btn dark" download href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip"><svg><use href="#dl"/></svg>完整安装包 · ZIP</a>
-<div class="list"><a href="downloads/guide.pdf" target="_blank" rel="noopener">安装与使用指南 <span>PDF ↗</span></a><a download href="downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">Python 库单独下载 <span>WHL ↓</span></a><a href="downloads/SHA256SUMS.txt">文件完整性校验 <span>SHA256 ↗</span></a></div>
+<div class="list"><a href="https://github.com/Lyc-yeye/PINNSOLVE" target="_blank" rel="noopener">GitHub 项目仓库与示例 <span>GitHub ↗</span></a><a href="downloads/guide.pdf" target="_blank" rel="noopener">安装与使用指南 <span>PDF ↗</span></a><a download href="downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">Python 库单独下载 <span>WHL ↓</span></a><a href="downloads/SHA256SUMS.txt">文件完整性校验 <span>SHA256 ↗</span></a></div>
 <p class="note">软件保留版权，可下载并在本地使用，请勿再分发或转授权。请使用本站的文件，避免从公共索引安装其他作者的同名包。当前版本支持部分方程结构，暂未开放波动方程求解。</p></div>
 <div class="terminal"><div class="tabs"><button aria-pressed="true">安装</button><button aria-pressed="false">理论物理</button><button aria-pressed="false">流体力学</button><button id="copy">复制</button></div><pre id="snippet"></pre><div id="info"></div></div></div></section>
 </main>
 <footer id="join"><div class="wrap block"><div class="label">04 / COLLABORATE</div><div class="two"><div><h2>一起验证新领域的方程</h2><p>我是李羽裳。欢迎带着具体问题来信，也欢迎其他方向的研究者一起设计可复现的算例。可以先分享方程、边界条件、希望预测的物理量或公开参考结果。</p><a class="mail" href="mailto:liysh96@mail2.sysu.edu.cn?subject=PINNSOLVE%20研究合作">liysh96@mail2.sysu.edu.cn ↗</a></div>
 <div class="areas"><div><strong>材料力学</strong>弹性变形、应力分布与多场耦合</div><div><strong>石油工程</strong>多孔介质渗流、输运与油藏模拟</div><div><strong>地球物理</strong>地下介质建模、场反演与观测数据验证</div></div></div>
-<div class="bottom"><span>© 2026 PINNSOLVE · 保留所有权利</span><a href="https://lyc-yeye.github.io/" target="_blank" rel="noopener">个人主页 ↗</a><a href="https://github.com/Lyc-yeye" target="_blank" rel="noopener"><svg><use href="#git"/></svg> GitHub 主页 ↗</a><a href="https://github.com/Lyc-yeye/lyc-yeye.github.io/tree/main/pinnsolve" target="_blank" rel="noopener">GitHub 项目说明 ↗</a></div></div></footer>
+<div class="bottom"><span>© 2026 PINNSOLVE · 保留所有权利</span><a href="https://lyc-yeye.github.io/" target="_blank" rel="noopener">个人主页 ↗</a><a href="https://github.com/Lyc-yeye" target="_blank" rel="noopener"><svg><use href="#git"/></svg> GitHub 主页 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE" target="_blank" rel="noopener">GitHub 项目仓库 ↗</a></div></div></footer>
 <script src="data.js"></script><script src="app.js"></script></body></html>
