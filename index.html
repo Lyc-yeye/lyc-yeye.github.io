@@ -122,8 +122,8 @@
         <div class="cards">
           <article class="card card-body" id="pinnsolve" style="grid-column:1/-1;scroll-margin-top:6rem">
             <h3>PINNSOLVE · 物理问题的 PDE 求解器</h3>
-            <p>在线浏览 56 条算例与观测记录，从黑洞铃宕到激波和圆柱尾流。对于已支持的方程，可通过 Python 库 <code>pinnsolve</code> 指定计算域和初边值条件，在本地求解。</p>
-            <p class="project-context"><strong>0.2.0rc3 · 64 位 CPython 3.11+</strong>　Windows x64 提供完整安装包。macOS 和 Linux 提供预览版。macOS 待测试，Linux 仅在 Ubuntu（WSL）上验证了安装和导入，数值求解待测试。</p>
+            <p>我们开发了面向流体力学、传热和引力物理的 PDE 求解平台 PINNSOLVE，并将其封装为 Python 包 <code>pinnsolve</code>。平台支持部分多场耦合方程组，可用物理信息神经网络（PINN）求解光滑问题，也可用移动网格有限体积法跟踪特定球对称流动中的激波前沿。</p>
+            <p class="project-context">用户可通过统一接口定义控制方程、计算域、物理参数和初边值条件。模型训练、数值求解与预测均在本地完成，无需调用大模型 API。求解后可用独立参考解评估误差。波动方程示例目前可在<a href="pinnsolve/gallery.html">算例馆</a>回放。</p>
             <div class="project-links">
               <a class="resource-link" href="pinnsolve/">产品主页与演示</a>
               <a class="resource-link" href="pinnsolve/#install">Windows x64 下载</a>
