@@ -13,28 +13,13 @@
  <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>从一条曲线看懂一个问题</h2><a class="cta" href="gallery.html">进入算例馆 · 64 条算例 →</a></div><div class="paper" style="margin-bottom:25px"><small>2.0.0　/　2026.12.18</small><h3>从热传导到激发态玻色星</h3><p>下载方程定义，查看本次安装包实际算出的曲线。两组光学响应与两组径向演化均提供独立核对结果。</p><div class="line links"><a class="cta" href="gallery.html?release=2.0.0">只看本次更新 · 8 条 ↗</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div>
  <div class="three" id="cards"></div>
  <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>看流场如何演化</h2><p>拖动剖切球，或播放数值结果生成的短片。</p></div><div><a class="movie" href="flow.html"><small>01</small>球对称波与三场剖面<b>↗</b></a><a class="movie" href="vortices.html"><small>02</small>三维涡流与顶盖方腔<b>↗</b></a><a class="movie" href="mach.html"><small>03</small>Mach 3 激波反射<b>↗</b></a></div></div></section>
- <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>从代码到曲线</h2><div class="line links"><a href="downloads/guide.pdf">中文手册 · PDF ↗</a><a href="downloads/guide-en.pdf">English guide · PDF ↗</a></div></div>
+ <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>从代码到曲线</h2><div class="line links"></div></div>
  <p>复制示例到本地 Python 运行。右侧曲线由解析式绘制，圆点对应 predict 的查询位置。网页只做展示。</p>
  <div class="tabs"><button aria-pressed="true">自定义热方程</button><button aria-pressed="false">理论物理 · 极小面</button><button aria-pressed="false">流体力学 · Couette 流</button></div>
  <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">复制代码</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">完整算例代码 ↗</a></div>
  <div class="result"><small>解析参考曲线</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
- <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>版本与安装</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac（待测试）与 Linux ↓</a></div>
-
- <div class="paper"><div class="line"><h3>PINNSOLVE 2.0.0</h3><a class="btn" href="changes.html">更新日志 ↗</a></div>
- <p>标准 64 位 CPython 3.11 及以上，使用启用 GIL 的解释器。请完整解压，使用运行项目的 Python 执行安装脚本。</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-Windows-x64.zip">↓ Windows x64 · 58.1 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-py3-none-win_amd64.whl">Windows wheel</a><a class="btn" href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python install_here.py
-python 01_heat.py</pre></div>
- <div class="paper" id="portable" style="margin-top:22px"><h3>Linux x86_64　/　macOS 11+</h3>
- <p>Linux 需要 glibc 2.17+。安装脚本按处理器选择 wheel，按需安装 NumPy、SciPy。两种 Mac 版本均待真机测试。</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-macOS-Linux.zip">↓ macOS + Linux · 4.8 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-manylinux_2_17_x86_64.whl">Linux wheel</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_arm64.whl">Apple silicon</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_x86_64.whl">Intel Mac</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python3 install_here.py
-python3 03_fluid_couette.py</pre></div>
- <div class="paper" style="margin-top:22px"><h3>计算设备与更新</h3>
- <p>默认使用 CPU。Windows 与 Linux 上的部分求解器可选 CUDA。Apple 芯片提供实验性 MPS。新组合求解使用 CPU。可通过 ps.resources 设置线程和内存，签名更新按需启用。</p>
- <div class="line links"><a class="btn" href="downloads/guide.pdf">中文手册 · PDF</a><a class="btn" href="downloads/guide-en.pdf">English guide · PDF</a><a class="btn" href="downloads/SHA256SUMS.txt">SHA256</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div></section>
- <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
+ <section class="wrap block" id="install"><h2>正在更新至 0.3.0a1</h2></section><section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
 <footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></footer>
 <script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>

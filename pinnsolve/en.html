@@ -13,28 +13,13 @@
  <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>Explore the results</h2><a class="cta" href="gallery-en.html">View all 64 cases →</a></div><div class="paper" style="margin-bottom:25px"><small>2.0.0　/　2026.12.18</small><h3>From heat diffusion to excited boson stars</h3><p>Explore measured curves from the installed package. Download the definitions and inspect independent checks for optical response and radial evolution.</p><div class="line links"><a class="cta" href="gallery-en.html?release=2.0.0">New in 2.0.0 · 8 ↗</a><a class="btn" href="changes-en.html">Release notes ↗</a></div></div>
  <div class="three" id="cards"></div>
  <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>Flow in motion</h2><p>Rotate the cutaway or watch the recorded solutions.</p></div><div><a class="movie" href="flow-en.html"><small>01</small>Spherical blast and profiles<b>↗</b></a><a class="movie" href="vortices-en.html"><small>02</small>Vortex and lid-driven cavities<b>↗</b></a><a class="movie" href="mach-en.html"><small>03</small>Mach 3 reflection<b>↗</b></a></div></div></section>
- <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>From code to curve</h2><a href="downloads/guide-en.pdf">English user guide · PDF ↗</a></div>
+ <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>From code to curve</h2></div>
  <p>Run the code in your local Python. The dot marks the predict query on an analytical curve. This page does not execute Python.</p>
  <div class="tabs"><button aria-pressed="true">Heat equation</button><button aria-pressed="false">Theory · Minimal surface</button><button aria-pressed="false">Fluid · Couette</button></div>
  <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">Copy code</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">Full example ↗</a></div>
  <div class="result"><small>ANALYTICAL REFERENCE</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
- <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>Releases and installation</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac (untested) & Linux ↓</a></div>
-
- <div class="paper"><div class="line"><h3>PINNSOLVE 2.0.0</h3><a class="btn" href="changes-en.html">Release notes ↗</a></div>
- <p>Use standard 64-bit CPython 3.11+ with the GIL. Extract the kit and run the installer with your project interpreter.</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-Windows-x64.zip">↓ Windows x64 · 58.1 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-py3-none-win_amd64.whl">Windows wheel</a><a class="btn" href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python install_here.py
-python 01_heat.py</pre></div>
- <div class="paper" id="portable" style="margin-top:22px"><h3>Linux x86_64　/　macOS 11+</h3>
- <p>Linux requires glibc 2.17+. The installer selects your wheel and resolves NumPy and SciPy. Both Mac builds await hardware testing.</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-macOS-Linux.zip">↓ macOS + Linux · 4.8 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-manylinux_2_17_x86_64.whl">Linux wheel</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_arm64.whl">Apple silicon</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_x86_64.whl">Intel Mac</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python3 install_here.py
-python3 03_fluid_couette.py</pre></div>
- <div class="paper" style="margin-top:22px"><h3>Devices and updates</h3>
- <p>CPU is the default. Selected solvers support CUDA on Windows and Linux, and experimental MPS on Apple silicon. Composed solves use CPU. Use ps.resources for limits and opt in to signed updates.</p>
- <div class="line links"><a class="btn" href="downloads/guide.pdf">中文手册 · PDF</a><a class="btn" href="downloads/guide-en.pdf">English guide · PDF</a><a class="btn" href="downloads/SHA256SUMS.txt">SHA256</a><a class="btn" href="changes-en.html">Release notes ↗</a></div></div></section>
- <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
+ <section class="wrap block" id="install"><h2>Preparing 0.3.0a1</h2></section><section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
 <footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/en.html">About yeye ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></footer>
 <script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>
