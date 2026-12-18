@@ -1,0 +1,158 @@
+{
+  "background": {
+    "name": "stationary",
+    "variables": [
+      "r"
+    ],
+    "unknowns": [
+      "b",
+      "h",
+      "u"
+    ],
+    "parameters": {
+      "c": 0.2
+    },
+    "domain": {
+      "r": [
+        0,
+        64.0
+      ]
+    },
+    "equations": [
+      "2*r*D(b,r)=1-exp(2*b)+r**2*c**2*((exp(-2*h)+1)*exp(2*b)*u**2+D(u,r)**2)",
+      "2*r*D(h,r)=exp(2*b)-1+r**2*c**2*((exp(-2*h)-1)*exp(2*b)*u**2+D(u,r)**2)",
+      "r*D(u,r,2)+(1+exp(2*b)-r**2*exp(2*b)*c**2*u**2)*D(u,r)+r*exp(2*b)*(exp(-2*h)-1)*u=0"
+    ],
+    "conditions": [
+      {
+        "on": {
+          "r": 0
+        },
+        "equation": "b=0"
+      },
+      {
+        "on": {
+          "r": 0
+        },
+        "equation": "D(b,r)=0"
+      },
+      {
+        "on": {
+          "r": 0
+        },
+        "equation": "D(h,r)=0"
+      },
+      {
+        "on": {
+          "r": 0
+        },
+        "equation": "u=1"
+      },
+      {
+        "on": {
+          "r": 0
+        },
+        "equation": "D(u,r)=0"
+      },
+      {
+        "on": {
+          "r": 64.0
+        },
+        "equation": "u=0"
+      }
+    ],
+    "query_grid": [
+      257
+    ],
+    "branch": {
+      "field": "u",
+      "nodes": 1
+    }
+  },
+  "unknowns": [
+    "W",
+    "Y",
+    "M",
+    "C"
+  ],
+  "domain": {
+    "r": [
+      0,
+      64.0
+    ],
+    "t": [
+      0,
+      400
+    ]
+  },
+  "parameters": {
+    "eps": 5e-06,
+    "width": 3
+  },
+  "equations": [
+    "D(W,t)=C*Y",
+    "D(Y,t)=C*(D(W,r,2)+g*v-W/N)",
+    "2*D(M,r)=N*(abs(Y)**2+abs(v)**2)+abs(W)**2",
+    "D(C,r)=g*C"
+  ],
+  "closure": {
+    "v": "D(W,r)-W/r",
+    "N": "1-2*M/r",
+    "g": "(2*M/r-abs(W)**2)/(r*N)",
+    "omega": "exp(-outer(b)-outer(h))",
+    "C0": "omega*exp(h-b)"
+  },
+  "name": "blind",
+  "ic": [
+    {
+      "on": {
+        "t": 0
+      },
+      "equation": "W=r*c*(u+eps*exp(-(r/width)**2))"
+    },
+    {
+      "on": {
+        "t": 0
+      },
+      "equation": "Y=-i*omega*W/C0"
+    }
+  ],
+  "bc": [
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "W=0"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "Y=0"
+    },
+    {
+      "on": {
+        "r": 64.0
+      },
+      "equation": "W=0"
+    },
+    {
+      "on": {
+        "r": 64.0
+      },
+      "equation": "Y=0"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "M=0"
+    },
+    {
+      "on": {
+        "r": 64.0
+      },
+      "equation": "C=N"
+    }
+  ]
+}

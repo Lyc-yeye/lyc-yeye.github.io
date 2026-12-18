@@ -3,14 +3,14 @@
 <div class="nav"><a href="gallery-en.html">Gallery</a><a href="en.html#examples">Examples</a><a href="en.html#install">Download</a><a href="en.html#join">Collaborate</a></div><a class="lang" id="lang" href="index.html">中文</a></nav></header>
 <main>
  <section class="hero"><div class="wrap split">
- <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　0.2.0rc4</small><h1>PINNSOLVE</h1>
+ <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　2.0.0</small><h1>PINNSOLVE</h1>
  <h2>Solve PDEs locally with Python</h2>
- <p>Specify equations and conditions, solve, then query points in your domain. Explore results, references and errors from theoretical physics and fluid mechanics.</p>
- <div class="line"><a class="cta" href="gallery-en.html">Explore all 56 records　→</a><a class="btn" href="#install">Download ↓</a></div>
+<p>Define equations, closures and conditions. Inspect the request, solve locally and reload the result. Version 2.0.0 also connects backgrounds and perturbations in a single solve.</p>
+ <div class="line"><a class="cta" href="gallery-en.html">56 archive records　→</a><a class="btn" href="#install">Download ↓</a><a class="btn" href="release-en.html">8 release cases ↗</a></div>
  <p class="note">We are building a PDE solver around physics-informed neural networks (PINNs). We started with theoretical physics and fluid mechanics. We would love to work with researchers in mechanics of materials, petroleum engineering, geophysics and beyond.</p></div>
  <div class="visual"><div class="line"><b>Sedov–Taylor</b><div class="fields"><button aria-pressed="true">Density</button><button aria-pressed="false">Velocity</button><button aria-pressed="false">Pressure</button></div></div>
  <canvas width="1120" height="680" id="wave" aria-label="Sedov–Taylor"></canvas><div class="line"><button id="play" aria-label="Play">▶</button><input id="step" aria-label="t" type="range" min="1" max="80" value="60"><code id="read">t = 0.1500</code></div><div class="line note">Midplane · normalized per frame<a href="flow-en.html">Open 3D cutaway ↗</a></div></div></div></section>
- <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>Explore the results</h2><a class="cta" href="gallery-en.html">View all 56 records →</a></div>
+ <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>Explore the results</h2><a class="cta" href="gallery-en.html">View all 56 records →</a></div><div class="paper" style="margin-bottom:25px"><small>2.0.0　/　2026.12.18</small><h3>From heat diffusion to excited boson stars</h3><p>Explore measured curves from the installed package. Download the definitions and inspect independent checks for optical response and radial evolution.</p><div class="line links"><a class="cta" href="release-en.html">8 release cases ↗</a><a class="btn" href="changes-en.html">Release notes ↗</a></div></div>
  <div class="three" id="cards"></div>
  <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>Flow in motion</h2><p>Rotate the cutaway or watch the recorded solutions.</p></div><div><a class="movie" href="flow-en.html"><small>01</small>Spherical blast and profiles<b>↗</b></a><a class="movie" href="vortices-en.html"><small>02</small>Vortex and lid-driven cavities<b>↗</b></a><a class="movie" href="mach-en.html"><small>03</small>Mach 3 reflection<b>↗</b></a></div></div></section>
  <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>From code to curve</h2><a href="downloads/guide-en.pdf">English user guide · PDF ↗</a></div>
@@ -20,29 +20,21 @@
  <div class="result"><small>ANALYTICAL REFERENCE</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
  <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>Releases and installation</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac (untested) & Linux ↓</a></div>
- <div class="paper"><div class="line"><h3>0.2.0rc4　·　Windows x64</h3><small>RELEASE CANDIDATE</small></div>
- <p>64-bit CPython 3.11+. rc4 tested on 3.11.9. Installation, import and core loading checked on 3.11–3.15 with rc3. Later versions are unverified. Some archived research cases are outside this release’s scope.</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc4-Windows-x64.zip">↓ Full ZIP · 58.3 MB</a><a class="btn" href="downloads/pinnsolve-0.2.0rc4-py3-none-win_amd64.whl">↓ Wheel · 57.8 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
- <p>Extract the ZIP. In that folder run these commands using the same interpreter you select in your editor.</p><pre>python install_here.py
-python 01_heat.py</pre></div>
- <div class="paper" style="margin-top:24px"><div class="line"><h3>Mac GPU preview</h3><small>Awaiting hardware tests</small></div><p>Try Apple silicon with Metal (MPS), or run the CPU checks on Intel. Extract the ZIP and open PINNSOLVE-Mac.</p><div class="line links"><a class="cta" href="downloads/PINNSOLVE-Mac-MPS-preview.zip">Download Mac preview · 2.1 MB</a><a href="downloads/guide-en.pdf#page=9">Mac setup ↗</a></div></div><div class="paper" id="portable" style="margin-top:24px">
-<div class="line"><h3>0.2.0rc4　·　macOS / Linux</h3><small>PORTABLE PREVIEW</small></div>
-<p>For macOS 11+ or Linux x86_64 with glibc 2.17+. Use a standard 64-bit CPython 3.11+ with the GIL. On Ubuntu via WSL with Python 3.12.3, rc4 reloaded 7 models and solved the minimal surface and Couette cases from scratch.</p>
-<div class="line pending"><div class="line"><b>macOS · Apple Silicon (M1+)</b><span class="pill limited">Untested</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-macosx_11_0_arm64.whl" aria-label="macOS · Apple Silicon (M1+) wheel">↓ Wheel · 1.0 MB</a></div>
-<div class="line pending"><div class="line"><b>macOS · Intel x64</b><span class="pill limited">Untested</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-macosx_11_0_x86_64.whl" aria-label="macOS · Intel x64 wheel">↓ Wheel · 1.0 MB</a></div>
-<div class="line pending"><div class="line"><b>Linux · x86_64</b><span class="pill limited">CPU + CUDA · WSL</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-manylinux_2_17_x86_64.whl" aria-label="Linux · x86_64 wheel">↓ Wheel · 1.2 MB</a></div>
 
-<div class="line links" style="margin-top:22px"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc4-macOS-Linux-preview.zip">↓ Mac and Linux ZIP · 3.7 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a></div>
-<p>Extract the ZIP and run the command below from its folder. The installer selects the wheel for your Python. Missing NumPy or SciPy dependencies require internet access. The check covers imports and the catalog only.</p>
-<pre>python3 install_here.py</pre></div>
-<div class="paper"><div class="line"><h3>CPU by default · CUDA on Windows and Linux</h3><a href="downloads/guide-en.pdf#page=6">Device guide · p. 6 ↗</a></div><p>Selected training and solve steps run on NVIDIA GPUs. Windows uses CUDA 12 and cuBLAS. Linux x86_64 uses the NVIDIA driver directly. Four cases passed on Ubuntu via WSL with an RTX 3060 Laptop. Native servers and other GPUs await testing. The separate Mac preview adds MPS on Apple silicon. <a href="downloads/guide-en.pdf#page=8">Linux guide · p. 8 ↗</a></p><pre>import pinnsolve as ps
-problem = ps.example("couette")
-model = ps.solve(problem, device="cuda")
-print(model.predict([[0.5, 0.2]]))</pre><p>On Windows, for the Re = 100 cavity, the median solve took 3.91 s on CPU and 2.80 s with CUDA. Three paired runs with single-threaded BLAS. Predictions default to CPU.</p></div>
-<div class="paper"><div class="line"><h3>Resource controls and updates</h3><a href="downloads/CHANGELOG.md">Changelog (Chinese) ↗</a></div><p>Resource limits are opt-in. Fitting and prediction devices are selected independently. Unsupported CUDA requests raise an error. Install rc4 manually once. The optional command below checks the signed preview channel before launching a script.</p><pre>python -m pip install "cryptography&gt;=42"
-python -m pinnsolve.update --run 01_heat.py</pre></div>
-<div class="line pending"><b>Next release</b>Not released</div><div class="line pending"><b>Earlier versions</b><a href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">Windows rc3</a> · <a href="downloads/PINNSOLVE-0.2.0rc3-macOS-Linux-preview.zip">Mac / Linux rc3</a></div></section>
- <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
+ <div class="paper"><div class="line"><h3>PINNSOLVE 2.0.0</h3><a class="btn" href="changes-en.html">Release notes ↗</a></div>
+ <p>Use standard 64-bit CPython 3.11+ with the GIL. Extract the kit and run the installer with your project interpreter.</p>
+ <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-Windows-x64.zip">↓ Windows x64 · 58.1 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-py3-none-win_amd64.whl">Windows wheel</a><a class="btn" href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
+ <pre style="padding:15px;background:#eef6ff;overflow:auto">python install_here.py
+python 01_heat.py</pre></div>
+ <div class="paper" id="portable" style="margin-top:22px"><h3>Linux x86_64　/　macOS 11+</h3>
+ <p>Linux requires glibc 2.17+. The installer selects your wheel and resolves NumPy and SciPy. Both Mac builds await hardware testing.</p>
+ <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-macOS-Linux.zip">↓ macOS + Linux · 4.8 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-manylinux_2_17_x86_64.whl">Linux wheel</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_arm64.whl">Apple silicon</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_x86_64.whl">Intel Mac</a></div>
+ <pre style="padding:15px;background:#eef6ff;overflow:auto">python3 install_here.py
+python3 03_fluid_couette.py</pre></div>
+ <div class="paper" style="margin-top:22px"><h3>Devices and updates</h3>
+ <p>CPU is the default. Selected solvers support CUDA on Windows and Linux, and experimental MPS on Apple silicon. Composed solves use CPU. Use ps.resources for limits and opt in to signed updates.</p>
+ <div class="line links"><a class="btn" href="downloads/guide.pdf">中文手册 · PDF</a><a class="btn" href="downloads/guide-en.pdf">English guide · PDF</a><a class="btn" href="downloads/SHA256SUMS.txt">SHA256</a><a class="btn" href="changes-en.html">Release notes ↗</a></div></div></section>
+ <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>Bring a problem from your field</h2><p>I’m yeye. I welcome collaborations in mechanics of materials, petroleum engineering, geophysics and other fields. Send an equation, boundary conditions, an observable and a reference suitable for public comparison.</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
-<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/en.html">About yeye ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>
+<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/en.html">About yeye ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></footer>
 <script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>

@@ -3,14 +3,14 @@
 <div class="nav"><a href="gallery.html">算例馆</a><a href="index.html#examples">使用示例</a><a href="index.html#install">下载</a><a href="index.html#join">合作</a></div><a class="lang" id="lang" href="en.html">English</a></nav></header>
 <main>
  <section class="hero"><div class="wrap split">
- <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　0.2.0rc4</small><h1>PINNSOLVE</h1>
+ <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　2.0.0</small><h1>PINNSOLVE</h1>
  <h2>用 Python 在本地求解偏微分方程</h2>
- <p>写下方程、初值和边界条件，求解后在任意域内测点查询结果。这里收录理论物理与流体力学的历史算例、参考解和误差记录。</p>
- <div class="line"><a class="cta" href="gallery.html">浏览全部 56 条算例　→</a><a class="btn" href="#install">下载 Python 库 ↓</a></div>
+<p>输入方程、闭合关系和初边值，先检查定义，再计算并回读结果。2.0.0 还支持一次提交背景与扰动。</p>
+ <div class="line"><a class="cta" href="gallery.html">浏览 56 条历史记录　→</a><a class="btn" href="#install">下载 Python 库 ↓</a><a class="btn" href="release.html">8 组新算例 ↗</a></div>
  <p class="note">我们计划构建一个以物理信息神经网络（PINN）为基础的偏微分方程求解平台。我们从理论物理和流体力学出发，也想和做材料力学、石油工程、地球物理的朋友一起，把各自研究中的问题带进来。</p></div>
  <div class="visual"><div class="line"><b>Sedov–Taylor</b><div class="fields"><button aria-pressed="true">密度</button><button aria-pressed="false">速度</button><button aria-pressed="false">压力</button></div></div>
  <canvas width="1120" height="680" id="wave" aria-label="Sedov–Taylor"></canvas><div class="line"><button id="play" aria-label="播放">▶</button><input id="step" aria-label="t" type="range" min="1" max="80" value="60"><code id="read">t = 0.1500</code></div><div class="line note">中心截面 · 高度按当前帧归一化<a href="flow.html">查看三维剖切 ↗</a></div></div></div></section>
- <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>从一条曲线看懂一个问题</h2><a class="cta" href="gallery.html">进入算例馆 · 56 条记录 →</a></div>
+ <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>从一条曲线看懂一个问题</h2><a class="cta" href="gallery.html">进入算例馆 · 56 条记录 →</a></div><div class="paper" style="margin-bottom:25px"><small>2.0.0　/　2026.12.18</small><h3>从热传导到激发态玻色星</h3><p>下载方程定义，查看本次安装包实际算出的曲线。两组光学响应与两组径向演化均提供独立核对结果。</p><div class="line links"><a class="cta" href="release.html">8 组新算例 ↗</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div>
  <div class="three" id="cards"></div>
  <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>看流场如何演化</h2><p>拖动剖切球，或播放数值结果生成的短片。</p></div><div><a class="movie" href="flow.html"><small>01</small>球对称波与三场剖面<b>↗</b></a><a class="movie" href="vortices.html"><small>02</small>三维涡流与顶盖方腔<b>↗</b></a><a class="movie" href="mach.html"><small>03</small>Mach 3 激波反射<b>↗</b></a></div></div></section>
  <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>从代码到曲线</h2><div class="line links"><a href="downloads/guide.pdf">中文手册 · PDF ↗</a><a href="downloads/guide-en.pdf">English guide · PDF ↗</a></div></div>
@@ -20,29 +20,21 @@
  <div class="result"><small>解析参考曲线</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
  </div></section>
  <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>版本与安装</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac（待测试）与 Linux ↓</a></div>
- <div class="paper"><div class="line"><h3>0.2.0rc4　·　Windows x64</h3><small>当前候选版</small></div>
- <p>64 位 CPython 3.11 及以上。rc4 已实测 3.11.9，rc3 已在 3.11 至 3.15 验证安装、导入和核心加载，更新版本待验证。历史记录包含研究版本的结果，当前包仅支持部分方程结构。</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc4-Windows-x64.zip">↓ 完整安装包 · 58.3 MB</a><a class="btn" href="downloads/pinnsolve-0.2.0rc4-py3-none-win_amd64.whl">↓ Wheel · 57.8 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
- <p>解压完整 ZIP，在解压目录中用目标解释器运行以下命令。VS Code 中也请选择同一解释器。</p><pre>python install_here.py
-python 01_heat.py</pre></div>
- <div class="paper" style="margin-top:24px"><div class="line"><h3>Mac GPU 体验版</h3><small>待真机测试</small></div><p>Apple 芯片可以试用 Metal（MPS），Intel Mac 使用 CPU。解压进入 PINNSOLVE-Mac，按手册第 9 页运行。</p><div class="line links"><a class="cta" href="downloads/PINNSOLVE-Mac-MPS-preview.zip">下载 Mac 体验版 · 2.1 MB</a><a href="downloads/guide.pdf#page=9">Mac 安装与测试 ↗</a></div></div><div class="paper" id="portable" style="margin-top:24px">
-<div class="line"><h3>0.2.0rc4　·　macOS / Linux</h3><small>移植预览版</small></div>
-<p>macOS 11 及以上，或 Linux x86_64（glibc 2.17 及以上）。使用标准 64 位 CPython 3.11+，需启用 GIL。Ubuntu（WSL）Python 3.12.3 上重载 7 份旧模型，另从头求解极小面和 Couette 流。</p>
-<div class="line pending"><div class="line"><b>macOS · Apple Silicon (M1+)</b><span class="pill limited">待测试</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-macosx_11_0_arm64.whl" aria-label="macOS · Apple Silicon (M1+) wheel">↓ Wheel · 1.0 MB</a></div>
-<div class="line pending"><div class="line"><b>macOS · Intel x64</b><span class="pill limited">待测试</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-macosx_11_0_x86_64.whl" aria-label="macOS · Intel x64 wheel">↓ Wheel · 1.0 MB</a></div>
-<div class="line pending"><div class="line"><b>Linux · x86_64</b><span class="pill limited">CPU 与 CUDA · WSL 实测</span></div><a class="btn" href="downloads/pinnsolve-0.2.0rc4-cp311-abi3-manylinux_2_17_x86_64.whl" aria-label="Linux · x86_64 wheel">↓ Wheel · 1.2 MB</a></div>
 
-<div class="line links" style="margin-top:22px"><a class="cta" href="downloads/PINNSOLVE-0.2.0rc4-macOS-Linux-preview.zip">↓ Mac 与 Linux 合并包 · 3.7 MB</a><a href="downloads/SHA256SUMS.txt">SHA256 ↗</a></div>
-<p>解压后在文件夹内运行以下命令。安装脚本会为当前 Python 选择匹配的 wheel，缺少 NumPy 或 SciPy 时需要联网。安装后只检查导入和算例目录。</p>
-<pre>python3 install_here.py</pre></div>
-<div class="paper"><div class="line"><h3>默认 CPU · Windows 与 Linux 可选 CUDA</h3><a href="downloads/guide.pdf#page=6">设备设置 · 手册第 6 页 ↗</a></div><p>部分方程支持 GPU 混合训练与求解。Windows 需 CUDA 12 和 cuBLAS，Linux x86_64 直接使用 NVIDIA 驱动。Ubuntu（WSL）与 RTX 3060 Laptop 实测 4 组通过，原生服务器与其他显卡待验证。Apple 芯片可选下方 Mac 体验版。<a href="downloads/guide.pdf#page=8">Linux 服务器设置 · 第 8 页 ↗</a></p><pre>import pinnsolve as ps
-problem = ps.example("couette")
-model = ps.solve(problem, device="cuda")
-print(model.predict([[0.5, 0.2]]))</pre><p>顶盖方腔 Re=100 在 Windows 上做了三轮配对测试，BLAS 单线程。CPU 求解中位耗时 3.91 秒，CUDA 为 2.80 秒。预测默认使用 CPU。</p></div>
-<div class="paper"><div class="line"><h3>资源设置与自动更新</h3><a href="downloads/CHANGELOG.md">更新日志与使用说明 ↗</a></div><p>默认继承本机配置，可按需限制线程、内存与并发。求解和预测可分别选择设备，未支持的 CUDA 请求会报错。首次需手动安装 rc4。以下可选命令会在启动脚本前核验签名并更新。</p><pre>python -m pip install "cryptography&gt;=42"
-python -m pinnsolve.update --run 01_heat.py</pre></div>
-<div class="line pending"><b>下一版本</b>尚未发布</div><div class="line pending"><b>历史版本</b><a href="downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">Windows rc3</a> · <a href="downloads/PINNSOLVE-0.2.0rc3-macOS-Linux-preview.zip">Mac / Linux rc3</a></div></section>
- <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
+ <div class="paper"><div class="line"><h3>PINNSOLVE 2.0.0</h3><a class="btn" href="changes.html">更新日志 ↗</a></div>
+ <p>标准 64 位 CPython 3.11 及以上，使用启用 GIL 的解释器。请完整解压，使用运行项目的 Python 执行安装脚本。</p>
+ <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-Windows-x64.zip">↓ Windows x64 · 58.1 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-py3-none-win_amd64.whl">Windows wheel</a><a class="btn" href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
+ <pre style="padding:15px;background:#eef6ff;overflow:auto">python install_here.py
+python 01_heat.py</pre></div>
+ <div class="paper" id="portable" style="margin-top:22px"><h3>Linux x86_64　/　macOS 11+</h3>
+ <p>Linux 需要 glibc 2.17+。安装脚本按处理器选择 wheel，按需安装 NumPy、SciPy。两种 Mac 版本均待真机测试。</p>
+ <div class="line links"><a class="cta" href="downloads/PINNSOLVE-2.0.0-macOS-Linux.zip">↓ macOS + Linux · 4.8 MB</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-manylinux_2_17_x86_64.whl">Linux wheel</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_arm64.whl">Apple silicon</a><a class="btn" href="downloads/pinnsolve-2.0.0-cp311-abi3-macosx_11_0_x86_64.whl">Intel Mac</a></div>
+ <pre style="padding:15px;background:#eef6ff;overflow:auto">python3 install_here.py
+python3 03_fluid_couette.py</pre></div>
+ <div class="paper" style="margin-top:22px"><h3>计算设备与更新</h3>
+ <p>默认使用 CPU。Windows 与 Linux 上的部分求解器可选 CUDA。Apple 芯片提供实验性 MPS。新组合求解使用 CPU。可通过 ps.resources 设置线程和内存，签名更新按需启用。</p>
+ <div class="line links"><a class="btn" href="downloads/guide.pdf">中文手册 · PDF</a><a class="btn" href="downloads/guide-en.pdf">English guide · PDF</a><a class="btn" href="downloads/SHA256SUMS.txt">SHA256</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div></section>
+ <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
  </main><script src="data.js"></script><script src="app.js?v=1217"></script>
-<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>
+<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></footer>
 <script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>
