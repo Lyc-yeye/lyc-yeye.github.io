@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "equation": "u=0",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "u=0",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "u=-sin(pi*x)",
+      "on": {
+        "t": 0
+      }
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      1
+    ],
+    "x": [
+      -1,
+      1
+    ]
+  },
+  "equations": [
+    "D(u,t)+u*D(u,x)=0.01/pi*D(u,x,2)"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17
+  ],
+  "unknowns": [
+    "u"
+  ],
+  "variables": [
+    "x",
+    "t"
+  ]
+}

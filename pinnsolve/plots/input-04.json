@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "equation": "m=1.74253672519114e-17",
+      "on": {
+        "r": 1e-05
+      }
+    },
+    {
+      "equation": "h=1.08",
+      "on": {
+        "r": 1e-05
+      }
+    },
+    {
+      "equation": "nu=-0.3",
+      "on": {
+        "r": 1e-05
+      }
+    }
+  ],
+  "domain": {
+    "r": [
+      1e-05,
+      1.2
+    ]
+  },
+  "equations": [
+    "D(m,r)-pi*r**2*(h**2-1)/K=0",
+    "r*(r-2*m)*D(h,r)+h*(m+pi*r**3*(h-1)**2/K)=0",
+    "r*(r-2*m)*D(nu,r)-2*(m+pi*r**3*(h-1)**2/K)=0"
+  ],
+  "parameters": {
+    "K": 10.0
+  },
+  "query_grid": [
+    401
+  ],
+  "unknowns": [
+    "m",
+    "h",
+    "nu"
+  ],
+  "variables": [
+    "r"
+  ]
+}

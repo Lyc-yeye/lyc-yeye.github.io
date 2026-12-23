@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "field": "u",
+      "order": 0,
+      "periodic": "x"
+    },
+    {
+      "equation": "u=sin(x)",
+      "on": {
+        "t": 0
+      }
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      1
+    ],
+    "x": [
+      0,
+      6.283185307179586
+    ]
+  },
+  "equations": [
+    "D(u,t)+30*D(u,x)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17
+  ],
+  "unknowns": [
+    "u"
+  ],
+  "variables": [
+    "x",
+    "t"
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installation · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="" href="gallery-en.html">Gallery</a><a class="" href="changes-en.html">Updates</a><a class="on" href="install-en.html">Download</a><a href="en.html#join">Contact</a></nav><a class="lang" href="install.html">中文</a></div></header>
+<main><div class="notice"><div class="wrap"><b>Package change</b><span>PINOsolve 0.3.0a2 · Windows, macOS &amp; Linux · CPython 3.11+. Check compatibility before installing.</span><a href="install-en.html">Get the package →</a></div></div><div class="wrap reading"><section class="block"><small>DOWNLOAD　/　0.3.0a2</small>
+<h1>Download & install</h1>
+<h2>Choose your system</h2><p>Use standard 64-bit CPython 3.11+ with compatible PyTorch wheels. Choose native arm64 Python on Apple Silicon. Linux requires glibc.</p><div class="pkg-list"><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-win_amd64.whl" download>Windows x64 ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-win_amd64.whl</code></div><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-macosx_11_0_arm64.whl" download>macOS · Apple Silicon ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-macosx_11_0_arm64.whl</code></div><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-manylinux_2_17_x86_64.whl" download>Linux x86-64 ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-manylinux_2_17_x86_64.whl</code></div></div><p>Tested on Windows x64 with Python 3.11–3.15, Apple M3 Pro with Python 3.13 and Ubuntu x86-64 under WSL with Python 3.12. Use CPU on Mac. CUDA is optional on supported NVIDIA systems.</p><div class="actions"><a class="outline" href="downloads/PINOsolve-34.zip" download>34 examples ↓</a><a href="downloads/SHA256SUMS.txt">SHA-256 ↗</a></div>
+<h3>01　Migrate from older versions</h3>
+<p>Back up inputs and data. Test the new wheel in a fresh environment before removing 0.3.0a1. Use import pinosolve as ps. Old model directories are incompatible.</p>
+<p>Check the original distribution name with pip list, then pass it to pip uninstall. Skip this step on a fresh system.</p>
+<h3>02　Install the local wheel</h3>
+<p>Download the matching wheel. In an activated virtual environment, run its install command above from the download directory, then check the version below. pip installs PyTorch, NumPy, Matplotlib and Pillow.</p>
+<pre class="equations">python -c "import pinosolve as ps; print(ps.__version__)"</pre>
+<section class="block" id="solve"><small>SOLVE　/　LOCAL CPU</small>
+    <h2>Solve and reload</h2>
+    <p>Local execution. Convergence refers to a residual check, not a verified error bound.</p><p>The links show installed-wheel tests. Sampled completions illustrate only a subset of possible solutions.</p>
+    <div class="actions"><a href="reports/heat/report.html">Heat ↗</a><a href="reports/free/report.html">Free slope ↗</a><a href="reports/family/report.html">Missing initial data ↗</a><a href="reports/missing_edge/report.html">Missing boundary ↗</a></div>
+    <div class="settings"><label><input type="checkbox" id="solve-report" checked> HTML report</label>
+    <label><input type="checkbox" id="solve-gif" checked> GIF</label></div>
+    <pre class="equations" id="solver-code">import pinosolve as ps
+
+q = ps.example(&quot;heat&quot;)
+q[&quot;parameters&quot;][&quot;k&quot;] = 0.12
+print(ps.diagnose(q))
+
+m = ps.solve(q, report=True, animation=True)
+print(m.converged, m.directory)
+print(m.predict([[0.5, 0.2]]))
+m2 = ps.load(m.directory)
+print(m2.predict([[0.5, 0.2]]))
+
+# A second problem with the initial function omitted
+q.pop(&quot;ic&quot;)
+family = ps.solve(q, report=True, animation=True)
+print(family.family, family.report_path)
+</pre>
+    <a href="solve-example.py" id="solver-file" download>Download current code ↓</a></section><h3>03　Select the output</h3>
+<p>Unpack the example ZIP and run either script inside it. The plot script generates a PNG. The report script adds a standalone HTML file. The checkbox selects the matching code.</p>
+<pre class="equations">python plot-57.py
+python report-57.py</pre>
+<h3>04　Animate your own field data</h3>
+<p>Pass sampled fields in the coordinate order of your problem. This analytic temperature example returns a report path alongside a GIF, PNG, arrays and summary.</p>
+<pre class="equations">import json
+from pathlib import Path
+import numpy as np
+import pinosolve as ps
+
+q = json.loads(Path("input-57.json").read_bytes())
+x = np.linspace(0, 1, 161)
+t = np.linspace(0, 1, 32)
+u = np.sin(np.pi*x[:, None]) * np.exp(-0.15*np.pi**2*t)
+page = ps.report(q, {"x": x, "t": t}, {"u": u})
+print(page)</pre>
+<a href="example/report.html">Open sample report and GIF ↗</a>
+</section></div></main>
+<footer id="join" class="wrap"><div><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>Research & collaboration</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">Homepage ↗</a></p></div></footer></body></html>

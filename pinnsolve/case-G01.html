@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双层介质中的波传播 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-G01-en.html">EN</a></div></header>
+<main><article class="wrap">
+    <div class="crumb"><a href="gallery.html#geophysics">← 地球物理 / 波动方程</a><span>G01　·　预告</span></div>
+    <h1>双层介质中的波传播</h1><p>两层波速分别为 1.5 和 2.5，震源位于上层的 (500, 20)。</p>
+    <div class="split study"><figure><img src="plots/case-G01.png" alt="两层波速分别为 1.5 和 2.5，震源位于上层的 (500, 20)。"><figcaption>介质模型与震源位置</figcaption></figure>
+    <div><h3>观察重点</h3><p>观察入射波到达深度 505 的界面后，反射波和透射波分别沿哪条路径传播。图中标出了分层位置和震源。</p><a href="#python">复现介质图 ↓</a></div></div>
+    <section class="block"><h2>模型与边界</h2>
+    <pre class="equations">计算区域　x, z ∈ [0, 1000]，深度向下增加
+界面深度　505
+震源位置　(500, 20)
+震源主频　0.01，峰值时刻 100
+外边界　海绵吸收层，宽度 100</pre>
+    <details><summary>完整模型参数</summary><pre>{
+  &quot;domain&quot;: [
+    0,
+    1000
+  ],
+  &quot;T&quot;: 1004.0899999999999,
+  &quot;pad&quot;: 100,
+  &quot;h&quot;: 10,
+  &quot;bc&quot;: &quot;sponge&quot;,
+  &quot;layers&quot;: [
+    1.5,
+    2.5
+  ],
+  &quot;transition&quot;: 505,
+  &quot;f0&quot;: 0.01,
+  &quot;peak&quot;: 100,
+  &quot;source&quot;: [
+    500,
+    20
+  ],
+  &quot;frames&quot;: 410,
+  &quot;axis&quot;: 101
+}</pre></details></section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><h2>绘制二维介质模型</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　G01</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+
+q={&#x27;domain&#x27;: [0, 1000], &#x27;T&#x27;: 1004.0899999999999, &#x27;pad&#x27;: 100, &#x27;h&#x27;: 10, &#x27;bc&#x27;: &#x27;sponge&#x27;, &#x27;layers&#x27;: [1.5, 2.5], &#x27;transition&#x27;: 505, &#x27;f0&#x27;: 0.01, &#x27;peak&#x27;: 100, &#x27;source&#x27;: [500, 20], &#x27;frames&#x27;: 410, &#x27;axis&#x27;: 101}
+fig,ax=plt.subplots(figsize=(6,4.4),layout=&#x27;constrained&#x27;)
+lo,hi=q[&#x27;domain&#x27;]
+z=q[&#x27;transition&#x27;]
+for top,base,c,col in [(lo,z,q[&#x27;layers&#x27;][0],&#x27;#e5f2ff&#x27;),(z,hi,q[&#x27;layers&#x27;][1],&#x27;#2272bd&#x27;)]:
+    ax.axhspan(top,base,color=col)
+    ax.text(500,(top+base)/2,f&#x27;c = {c}&#x27;,ha=&#x27;center&#x27;,va=&#x27;center&#x27;,
+            fontsize=16,color=&#x27;#103969&#x27; if top==lo else &#x27;white&#x27;,weight=&#x27;bold&#x27;)
+ax.axhline(z,color=&#x27;#0d3e77&#x27;,ls=&#x27;--&#x27;,lw=1.4)
+ax.scatter(*q[&#x27;source&#x27;],s=110,marker=&#x27;*&#x27;,color=&#x27;#e24d26&#x27;,zorder=3)
+ax.annotate(&#x27;Source&#x27;,q[&#x27;source&#x27;],xytext=(580,105),fontsize=11,
+            arrowprops={&#x27;arrowstyle&#x27;:&#x27;-&#x27;,&#x27;color&#x27;:&#x27;#0d3e77&#x27;})
+ax.set(xlim=(lo,hi),ylim=(hi,lo),xlabel=&#x27;x&#x27;,ylabel=&#x27;Depth z&#x27;)
+ax.set_aspect(&#x27;equal&#x27;)
+import pinosolve as ps
+ps.save_figure(fig,&#x27;case-G01.png&#x27;,title=&#x27;Waves in a layered medium&#x27;,caption=&#x27;Wave speeds are 1.5 and 2.5. The source lies in the upper layer at (500, 20).&#x27;,description=&#x27;Trace the reflected and transmitted arrivals after the incident wave reaches depth 505. The plot locates the source and the interface.&#x27;,auto_report=True)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+q={&#x27;domain&#x27;: [0, 1000], &#x27;T&#x27;: 1004.0899999999999, &#x27;pad&#x27;: 100, &#x27;h&#x27;: 10, &#x27;bc&#x27;: &#x27;sponge&#x27;, &#x27;layers&#x27;: [1.5, 2.5], &#x27;transition&#x27;: 505, &#x27;f0&#x27;: 0.01, &#x27;peak&#x27;: 100, &#x27;source&#x27;: [500, 20], &#x27;frames&#x27;: 410, &#x27;axis&#x27;: 101}
+fig,ax=plt.subplots(figsize=(6,4.4),layout=&#x27;constrained&#x27;)
+lo,hi=q[&#x27;domain&#x27;]
+z=q[&#x27;transition&#x27;]
+for top,base,c,col in [(lo,z,q[&#x27;layers&#x27;][0],&#x27;#e5f2ff&#x27;),(z,hi,q[&#x27;layers&#x27;][1],&#x27;#2272bd&#x27;)]:
+    ax.axhspan(top,base,color=col)
+    ax.text(500,(top+base)/2,f&#x27;c = {c}&#x27;,ha=&#x27;center&#x27;,va=&#x27;center&#x27;,
+            fontsize=16,color=&#x27;#103969&#x27; if top==lo else &#x27;white&#x27;,weight=&#x27;bold&#x27;)
+ax.axhline(z,color=&#x27;#0d3e77&#x27;,ls=&#x27;--&#x27;,lw=1.4)
+ax.scatter(*q[&#x27;source&#x27;],s=110,marker=&#x27;*&#x27;,color=&#x27;#e24d26&#x27;,zorder=3)
+ax.annotate(&#x27;Source&#x27;,q[&#x27;source&#x27;],xytext=(580,105),fontsize=11,
+            arrowprops={&#x27;arrowstyle&#x27;:&#x27;-&#x27;,&#x27;color&#x27;:&#x27;#0d3e77&#x27;})
+ax.set(xlim=(lo,hi),ylim=(hi,lo),xlabel=&#x27;x&#x27;,ylabel=&#x27;Depth z&#x27;)
+ax.set_aspect(&#x27;equal&#x27;)
+fig.savefig(&#x27;case-G01.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="G01" href="plots/report-G01.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-G01.json" download>模型 JSON ↓</a><a href="plots/case-G01.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-G01.html">查看脚本生成的报告 ↗</a></div></section>
+    </article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

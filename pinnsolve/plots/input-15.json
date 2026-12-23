@@ -1,0 +1,81 @@
+{
+  "conditions": [
+    {
+      "equation": "u=4*y*(1-y)",
+      "on": {
+        "x": 0
+      }
+    },
+    {
+      "equation": "v=0",
+      "on": {
+        "x": 0
+      }
+    },
+    {
+      "equation": "u=0",
+      "on": {
+        "y": 0
+      }
+    },
+    {
+      "equation": "v=0",
+      "on": {
+        "y": 0
+      }
+    },
+    {
+      "equation": "u=0",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "v=0",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "D(u,x)=0",
+      "on": {
+        "x": 3
+      }
+    },
+    {
+      "equation": "D(v,x)=0",
+      "on": {
+        "x": 3
+      }
+    }
+  ],
+  "domain": {
+    "x": [
+      0,
+      3
+    ],
+    "y": [
+      0,
+      1
+    ]
+  },
+  "equations": [
+    "u*D(u,x)+v*D(u,y)=-D(p,x)+1*(D(u,x,2)+D(u,y,2))",
+    "u*D(v,x)+v*D(v,y)=-D(p,y)+1*(D(v,x,2)+D(v,y,2))",
+    "D(u,x)+D(v,y)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17
+  ],
+  "unknowns": [
+    "u",
+    "v",
+    "p"
+  ],
+  "variables": [
+    "x",
+    "y"
+  ]
+}

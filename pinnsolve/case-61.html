@@ -1,0 +1,219 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全息电导率 · q = 4 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-61-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#holo">← 理论物理 / 全息</a><span>№ 61　·　单题记录</span></div>
+    <h1>全息电导率 · q = 4</h1><p>七个指定频率下的复电导率，横轴为对数频率。</p><div class="split study">
+    <figure><img src="plots/case-61.png" alt="七个指定频率下的复电导率，横轴为对数频率。"><figcaption>单题记录　/　取自已登记的单题网络输出。适用范围限于原题设与所列采样点。</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>先求静态背景，再读取复响应。图中只标采样点，低频虚部较大，不将点间连线当成新预测。</p>
+    <b>定义域</b><p>xi ∈ [0, 1]</p><b>未知量</b><p>wave</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">F*D(wave,xi,2)+(Fp+2*i*omega)*D(wave,xi)-V*wave=0</pre><h3>初值、边界与约束</h3><pre class="equations">xi = 1    |    (Fp+2*i*omega)*D(wave,xi)=V*wave
+xi = 1    |    wave=1</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;background&quot;: {
+    &quot;name&quot;: &quot;stationary&quot;,
+    &quot;variables&quot;: [
+      &quot;xi&quot;
+    ],
+    &quot;unknowns&quot;: [
+      &quot;psi&quot;,
+      &quot;pot&quot;,
+      &quot;X&quot;,
+      &quot;K&quot;
+    ],
+    &quot;parameters&quot;: {
+      &quot;c&quot;: 1.0,
+      &quot;k&quot;: 0.0625
+    },
+    &quot;domain&quot;: {
+      &quot;xi&quot;: [
+        0,
+        1
+      ]
+    },
+    &quot;equations&quot;: [
+      &quot;(1-xi)*D(K,xi)-K=k*(0.5*((1-xi)*(1+xi+xi**2+xi**3*K))*c**2*((2*psi+xi*D(psi,xi))**2+xi**2*exp(X+2*pot)*psi**2/(1+xi+xi**2+xi**3*K)**2)+exp(X+2*pot)*((1-xi)*D(pot,xi)-1)**2/4-c**2*psi**2)&quot;,
+      &quot;D(X,xi)=k*c**2*xi**3*((2*psi+xi*D(psi,xi))**2+xi**2*exp(X+2*pot)*psi**2/(1+xi+xi**2+xi**3*K)**2)&quot;,
+      &quot;(1-xi)*(D(pot,xi,2)+D(pot,xi)**2)-2*D(pot,xi)+0.5*D(X,xi)*((1-xi)*D(pot,xi)-1)-2*xi**2*c**2*psi**2/(1+xi+xi**2+xi**3*K)=0&quot;,
+      &quot;xi*((1-xi)*(1+xi+xi**2+xi**3*K))*D(psi,xi,2)+(2*((1-xi)*(1+xi+xi**2+xi**3*K))+xi*(-3*xi**2+(3*xi**2-4*xi**3)*K+xi**3*(1-xi)*D(K,xi)-0.5*((1-xi)*(1+xi+xi**2+xi**3*K))*D(X,xi)))*D(psi,xi)+(2*xi**2*(1-(1-xi)*K)+2*(-3*xi**2+(3*xi**2-4*xi**3)*K+xi**3*(1-xi)*D(K,xi)-0.5*((1-xi)*(1+xi+xi**2+xi**3*K))*D(X,xi))+xi*(1-xi)*exp(X+2*pot)/(1+xi+xi**2+xi**3*K))*psi=0&quot;
+    ],
+    &quot;conditions&quot;: [
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 0
+        },
+        &quot;equation&quot;: &quot;D(psi,xi)=0&quot;
+      },
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 1
+        },
+        &quot;equation&quot;: &quot;psi=1&quot;
+      },
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 1
+        },
+        &quot;equation&quot;: &quot;(3+K)*(D(psi,xi)+2)=2&quot;
+      },
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 1
+        },
+        &quot;equation&quot;: &quot;(3+K)*(D(pot,xi)+0.25*D(X,xi))+c**2=0&quot;
+      },
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 0
+        },
+        &quot;equation&quot;: &quot;X=0&quot;
+      },
+      {
+        &quot;on&quot;: {
+          &quot;xi&quot;: 1
+        },
+        &quot;equation&quot;: &quot;K+k*(exp(X+2*pot)/4-c**2)=0&quot;
+      }
+    ],
+    &quot;query_grid&quot;: [
+      257
+    ],
+    &quot;branch&quot;: {
+      &quot;field&quot;: &quot;psi&quot;,
+      &quot;nodes&quot;: 0
+    }
+  },
+  &quot;variables&quot;: [
+    &quot;xi&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;wave&quot;
+  ],
+  &quot;domain&quot;: {
+    &quot;xi&quot;: [
+      0,
+      1
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;omega&quot;: [
+      0.03,
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      12.0
+    ]
+  },
+  &quot;closure&quot;: {
+    &quot;F&quot;: &quot;H*exp(-X/2)&quot;,
+    &quot;Fp&quot;: &quot;D(F,xi)&quot;,
+    &quot;H&quot;: &quot;1-xi**3+xi**3*(1-xi)*K&quot;,
+    &quot;V&quot;: &quot;exp(-X/2)*(k*xi**2*exp(X)*D(P,xi)**2+2*c**2*xi**2*psi**2)&quot;,
+    &quot;P&quot;: &quot;(1-xi)*exp(pot)&quot;,
+    &quot;sigma&quot;: &quot;1+F*D(wave,xi)/(i*omega*wave)&quot;
+  },
+  &quot;name&quot;: &quot;blind&quot;,
+  &quot;pde&quot;: [
+    &quot;F*D(wave,xi,2)+(Fp+2*i*omega)*D(wave,xi)-V*wave=0&quot;
+  ],
+  &quot;bc&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;xi&quot;: 1
+      },
+      &quot;equation&quot;: &quot;(Fp+2*i*omega)*D(wave,xi)=V*wave&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;xi&quot;: 1
+      },
+      &quot;equation&quot;: &quot;wave=1&quot;
+    }
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　61</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Registered single-case output
+omega=np.array([0.03, 0.1, 0.5, 1.0, 2.0, 5.0, 12.0])
+sigma=np.array([[0.11216500078349334, 32.10934228084523], [0.11300246257454938, 9.595419901420795], [0.13623599671654285, 1.7205353388241544], [0.22256270148544444, 0.5473930744437423], [0.6581718535974657, -0.18525750149958975], [1.0151746124202685, -0.010617017145251583], [1.0003566518189455, -1.3167089627577383e-05]])
+for a,n in zip(sigma.T,[&#x27;Re sigma&#x27;,&#x27;Im sigma&#x27;]):
+    ax.scatter(omega,a,label=n,s=50)
+ax.set_xscale(&#x27;log&#x27;)
+ax.set_xlabel(&#x27;omega&#x27;)
+ax.set_ylabel(&#x27;Conductivity&#x27;)
+ax.legend(frameon=False)
+
+ps.save_figure(fig,&#x27;case-61.png&#x27;,auto_report=True,
+    title=&#x27;Holographic conductivity · q = 4&#x27;,
+    caption=&#x27;Registered single-case output / Complex conductivity at seven prescribed frequencies on a log axis.&#x27;,
+    description=&#x27;The response depends on a stationary background. The imaginary part grows at low frequencies. Only sampled points are shown.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Registered single-case output
+omega=np.array([0.03, 0.1, 0.5, 1.0, 2.0, 5.0, 12.0])
+sigma=np.array([[0.11216500078349334, 32.10934228084523], [0.11300246257454938, 9.595419901420795], [0.13623599671654285, 1.7205353388241544], [0.22256270148544444, 0.5473930744437423], [0.6581718535974657, -0.18525750149958975], [1.0151746124202685, -0.010617017145251583], [1.0003566518189455, -1.3167089627577383e-05]])
+for a,n in zip(sigma.T,[&#x27;Re sigma&#x27;,&#x27;Im sigma&#x27;]):
+    ax.scatter(omega,a,label=n,s=50)
+ax.set_xscale(&#x27;log&#x27;)
+ax.set_xlabel(&#x27;omega&#x27;)
+ax.set_ylabel(&#x27;Conductivity&#x27;)
+ax.legend(frameon=False)
+
+fig.savefig(&#x27;case-61.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="61" href="plots/report-61.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-61.json" download>方程 JSON ↓</a><a href="plots/case-61.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-61.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

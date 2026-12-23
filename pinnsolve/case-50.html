@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一维黏性激波 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-50-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#1">← 流体力学 / 一维</a><span>№ 50　·　题设与约束</span></div>
+    <h1>一维黏性激波</h1><p>稳态守恒关系给出的密度与速度约束，横轴为速度。</p><div class="split study">
+    <figure><img src="plots/case-50.png" alt="稳态守恒关系给出的密度与速度约束，横轴为速度。"><figcaption>题设与约束　/　本图仅展示题设中的条件或系数，不代表完整数值解。</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>远场质量通量为 2.36643。曲线描述允许的状态组合，并不表示激波在空间中的厚度。</p>
+    <b>定义域</b><p>x ∈ [-2, 2]</p><b>未知量</b><p>rho　·　u　·　T　·　p</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">D(rho*u,x)=0
+D(rho*u**2+p-4*0.05*D(u,x)/3,x)=0
+D(rho*u*(1.4*T/(1.4-1)+u**2/2)-4*0.05*u*D(u,x)/3-0.05*1.4/((1.4-1)*0.75)*D(T,x),x)=0
+p=rho*T</pre><h3>初值、边界与约束</h3><pre class="equations">{&quot;T&quot;: 1.0, &quot;asymptote&quot;: &quot;left&quot;, &quot;rho&quot;: 1.0, &quot;u&quot;: 2.3664319132398464}
+{&quot;asymptote&quot;: &quot;right&quot;, &quot;branch&quot;: &quot;compressed&quot;}
+x = 0    |    u=1.6269219403523942</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;conditions&quot;: [
+    {
+      &quot;T&quot;: 1.0,
+      &quot;asymptote&quot;: &quot;left&quot;,
+      &quot;rho&quot;: 1.0,
+      &quot;u&quot;: 2.3664319132398464
+    },
+    {
+      &quot;asymptote&quot;: &quot;right&quot;,
+      &quot;branch&quot;: &quot;compressed&quot;
+    },
+    {
+      &quot;equation&quot;: &quot;u=1.6269219403523942&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: 0
+      }
+    }
+  ],
+  &quot;domain&quot;: {
+    &quot;x&quot;: [
+      -2.0,
+      2.0
+    ]
+  },
+  &quot;equations&quot;: [
+    &quot;D(rho*u,x)=0&quot;,
+    &quot;D(rho*u**2+p-4*0.05*D(u,x)/3,x)=0&quot;,
+    &quot;D(rho*u*(1.4*T/(1.4-1)+u**2/2)-4*0.05*u*D(u,x)/3-0.05*1.4/((1.4-1)*0.75)*D(T,x),x)=0&quot;,
+    &quot;p=rho*T&quot;
+  ],
+  &quot;parameters&quot;: {},
+  &quot;query_grid&quot;: [
+    257
+  ],
+  &quot;unknowns&quot;: [
+    &quot;rho&quot;,
+    &quot;u&quot;,
+    &quot;T&quot;,
+    &quot;p&quot;
+  ],
+  &quot;variables&quot;: [
+    &quot;x&quot;
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　50</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+u=np.linspace(.6,2.6,201)
+line(u,2.3664319132398464/u,&#x27;Velocity&#x27;,&#x27;Density&#x27;)
+
+ps.save_figure(fig,&#x27;case-50.png&#x27;,auto_report=True,
+    title=&#x27;Viscous shock profile&#x27;,
+    caption=&#x27;Prescribed input / coefficient / Density versus velocity from the steady mass-flux constraint.&#x27;,
+    description=&#x27;The upstream mass flux is 2.36643. This curve shows admissible states, not the shock thickness.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+u=np.linspace(.6,2.6,201)
+line(u,2.3664319132398464/u,&#x27;Velocity&#x27;,&#x27;Density&#x27;)
+
+fig.savefig(&#x27;case-50.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="50" href="plots/report-50.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-50.json" download>方程 JSON ↓</a><a href="plots/case-50.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-50.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

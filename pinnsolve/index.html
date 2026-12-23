@@ -1,40 +1,124 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地 Python 方程求解库 · PINNSOLVE</title><link rel="stylesheet" href="style.css?v=1217"></head><body>
-<header><nav class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg> PINNSOLVE</a>
-<div class="nav"><a href="gallery.html">算例馆</a><a href="index.html#examples">使用示例</a><a href="index.html#install">下载</a><a href="index.html#join">合作</a></div><a class="lang" id="lang" href="en.html">English</a></nav></header>
-<main>
- <section class="hero"><div class="wrap split">
- <div><small>PYTHON　/　WINDOWS · macOS · LINUX　/　0.3.0a1</small><h1>PINNSOLVE</h1>
- <h2>用 Python 在本地求解偏微分方程</h2>
-<p>输入方程、闭合关系和初边值，先检查定义，再计算并回读结果。0.3.0a1 还支持一次提交背景与扰动。</p>
- <div class="line"><a class="cta" href="gallery.html">浏览全部 64 条算例　→</a><a class="btn" href="#install">下载 Python 库 ↓</a><a class="btn" href="gallery.html?release=0.3.0a1">只看本次更新 · 8 条 ↗</a></div>
- <p class="note">我们计划构建一个以物理信息神经网络（PINN）为基础的偏微分方程求解平台。我们从理论物理和流体力学出发，也想和做材料力学、石油工程、地球物理的朋友一起，把各自研究中的问题带进来。</p></div>
- <div class="visual"><div class="line"><b>Sedov–Taylor</b><div class="fields"><button aria-pressed="true">密度</button><button aria-pressed="false">速度</button><button aria-pressed="false">压力</button></div></div>
- <canvas width="1120" height="680" id="wave" aria-label="Sedov–Taylor"></canvas><div class="line"><button id="play" aria-label="播放">▶</button><input id="step" aria-label="t" type="range" min="1" max="80" value="60"><code id="read">t = 0.1500</code></div><div class="line note">中心截面 · 高度按当前帧归一化<a href="flow.html">查看三维剖切 ↗</a></div></div></div></section>
- <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>从一条曲线看懂一个问题</h2><a class="cta" href="gallery.html">进入算例馆 · 64 条算例 →</a></div><div class="paper" style="margin-bottom:25px"><small>0.3.0a1　/　2026.12.18</small><h3>从热传导到激发态玻色星</h3><p>下载方程定义，查看本次安装包实际算出的曲线。两组光学响应与两组径向演化均提供独立核对结果。</p><div class="line links"><a class="cta" href="gallery.html?release=0.3.0a1">只看本次更新 · 8 条 ↗</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div>
- <div class="three" id="cards"></div>
- <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>看流场如何演化</h2><p>拖动剖切球，或播放数值结果生成的短片。</p></div><div><a class="movie" href="flow.html"><small>01</small>球对称波与三场剖面<b>↗</b></a><a class="movie" href="vortices.html"><small>02</small>三维涡流与顶盖方腔<b>↗</b></a><a class="movie" href="mach.html"><small>03</small>Mach 3 激波反射<b>↗</b></a></div></div></section>
- <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>从代码到曲线</h2><div class="line links"><a href="downloads/guide.pdf">中文手册 · PDF ↗</a><a href="downloads/guide-en.pdf">English guide · PDF ↗</a></div></div>
- <p>复制示例到本地 Python 运行。右侧曲线由解析式绘制，圆点对应 predict 的查询位置。网页只做展示。</p>
- <div class="tabs"><button aria-pressed="true">自定义热方程</button><button aria-pressed="false">理论物理 · 极小面</button><button aria-pressed="false">流体力学 · Couette 流</button></div>
- <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">复制代码</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">完整算例代码 ↗</a></div>
- <div class="result"><small>解析参考曲线</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
- </div></section>
- <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><div class="line"><h2>版本与安装</h2><a class="btn" style="margin-bottom:14px" href="#portable">Mac（待测试）与 Linux ↓</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>偏微分方程算例与可视化 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="en.html">EN</a></div></header>
+<main><div class="notice"><div class="wrap"><b>换包提醒</b><span>PINOsolve 0.3.0a2 · Windows、macOS 和 Linux · CPython 3.11 起。请按系统下载新版。</span><a href="install.html">获取新包 →</a></div></div><section class="hero"><div class="wrap split"><div class="intro">
+    <small><i></i> PYTHON　 /　 神经网络求解器　 /　0.3.0a2</small>
+    <h1>用 Python 求解<br><em>偏微分方程</em></h1>
+    <p>写下方程、定义域和初边值，在本机拟合神经网络并查询结果。部分条件缺失时，可查看自由参数或多组补充条件下的候选解。</p>
+    <div class="actions"><a class="btn" href="gallery.html">浏览 34 个算例 →</a><a class="outline" href="install.html">下载新版库 ↓</a></div>
+    <a class="minor" href="#solve">新功能　·　求解与解族报告 ↘</a></div>
+    <div class="showcase"><div class="tabs"><button data-figure="13" aria-pressed="true">涡量</button><button data-figure="8" aria-pressed="false">频谱</button><button data-figure="57" aria-pressed="false">传热</button></div>
+    <figure class="herofig" data-id="13" >
+    <a class="art" href="case-13.html"><img src="plots/case-13.png" alt="初始涡量与流线。颜色表示涡量的正负，箭头指示旋转方向。"></a>
+    <figcaption><span><b>13　Taylor–Green 涡</b><br>题设与约束</span><a href="case-13.html">读报告 ↗</a></figcaption></figure><figure class="herofig" data-id="8" hidden>
+    <a class="art" href="case-08.html"><img src="plots/case-08.png" alt="三条正实频分支的色散曲线，取等距子网格的 151 个波数。"></a>
+    <figcaption><span><b>08　黑膜准正常模</b><br>单题记录</span><a href="case-08.html">读报告 ↗</a></figcaption></figure><figure class="herofig" data-id="57" hidden>
+    <a class="art" href="case-57.html"><img src="plots/case-57.png" alt="零边界下正弦温度场的时空分布。"></a>
+    <figcaption><span><b>57　一维热传导</b><br>解析参考</span><a href="case-57.html">读报告 ↗</a></figcaption></figure></div></div></section>
+    <div class="wrap"><section class="block"><small>01　/　COLLECTIONS</small><h2>按研究方向浏览</h2>
+    <div class="collections"><a href="gallery.html#physics"><span>08</span><b>理论物理　↗</b><p>全息 3　·　引力 5</p></a><a href="gallery.html#fluids"><span>26</span><b>流体力学　↗</b><p>一维 18　·　二维 7　·　三维 1</p></a><a href="gallery.html#geophysics"><span>02</span><b>地球物理　↗</b><p>波动方程　·　预告</p></a></div></section>
+    <section class="block" id="solve"><small>SOLVE　/　LOCAL CPU</small>
+    <h2>输入方程，求解并回读</h2>
+    <p>只在本机运行。收敛标志反映物理残差检查，不是精度保证。</p><p>下方为安装新版求解包后的实测报告。缺少函数条件时的示例使用明确标注的补充假设，不能穷尽所有解。</p>
+    <div class="actions"><a href="reports/heat/report.html">指定条件 ↗</a><a href="reports/free/report.html">自由斜率 ↗</a><a href="reports/family/report.html">缺初值 ↗</a><a href="reports/missing_edge/report.html">缺边界 ↗</a></div>
+    <div class="settings"><label><input type="checkbox" id="solve-report" checked> 生成求解报告</label>
+    <label><input type="checkbox" id="solve-gif" checked> GIF</label></div>
+    <pre class="equations" id="solver-code">import pinosolve as ps
 
- <div class="paper"><div class="line"><h3>PINNSOLVE 0.3.0a1 · Alpha</h3><a class="btn" href="changes.html">更新日志 ↗</a></div>
- <p>首次切换请使用本版安装脚本。标准 64 位 CPython 3.11 及以上，使用启用 GIL 的解释器。请完整解压，使用运行项目的 Python 执行安装脚本。</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.3.0a1-Windows-x64.zip">↓ Windows x64 · 58.8 MB</a><a class="btn" href="downloads/pinnsolve-0.3.0a1-py3-none-win_amd64.whl">Windows wheel</a><a class="btn" href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python install_here.py
-python 01_heat.py</pre></div>
- <div class="paper" id="portable" style="margin-top:22px"><h3>Linux x86_64　/　macOS 11+</h3>
- <p>Linux 需要 glibc 2.17+。安装脚本按处理器选择 wheel，按需安装 NumPy、SciPy。两种 Mac 版本均待真机测试。</p>
- <div class="line links"><a class="cta" href="downloads/PINNSOLVE-0.3.0a1-macOS-Linux.zip">↓ macOS + Linux · 4.8 MB</a><a class="btn" href="downloads/pinnsolve-0.3.0a1-cp311-abi3-manylinux_2_17_x86_64.whl">Linux wheel</a><a class="btn" href="downloads/pinnsolve-0.3.0a1-cp311-abi3-macosx_11_0_arm64.whl">Apple silicon</a><a class="btn" href="downloads/pinnsolve-0.3.0a1-cp311-abi3-macosx_11_0_x86_64.whl">Intel Mac</a></div>
- <pre style="padding:15px;background:#eef6ff;overflow:auto">python3 install_here.py
-python3 03_fluid_couette.py</pre></div>
- <div class="paper" style="margin-top:22px"><h3>计算设备与更新</h3>
- <p>默认使用 CPU。Windows 与 Linux 上的部分求解器可选 CUDA。Apple 芯片提供实验性 MPS。新组合求解使用 CPU。可通过 ps.resources 设置线程和内存，签名更新按需启用。</p>
- <div class="line links"><a class="btn" href="downloads/guide.pdf">中文手册 · PDF</a><a class="btn" href="downloads/guide-en.pdf">English guide · PDF</a><a class="btn" href="downloads/SHA256SUMS.txt">SHA256</a><a class="btn" href="changes.html">更新日志 ↗</a></div></div></section>
- <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a>　<a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></section>
- </main><script src="data.js"></script><script src="app.js?v=1217"></script>
-<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a class="" href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com ↗</a></div></footer>
-<script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>
+q = ps.example(&quot;heat&quot;)
+q[&quot;parameters&quot;][&quot;k&quot;] = 0.12
+print(ps.diagnose(q))
+
+m = ps.solve(q, report=True, animation=True)
+print(m.converged, m.directory)
+print(m.predict([[0.5, 0.2]]))
+m2 = ps.load(m.directory)
+print(m2.predict([[0.5, 0.2]]))
+
+# A second problem with the initial function omitted
+q.pop(&quot;ic&quot;)
+family = ps.solve(q, report=True, animation=True)
+print(family.family, family.report_path)
+</pre>
+    <a href="solve-example.py" id="solver-file" download>下载当前求解代码 ↓</a></section><section class="block" id="examples"><small>02　/　PYTHON</small><h2>一段代码，两种输出</h2>
+    <div class="split sample"><div><h3>57　/　一维热传导</h3><p>用解析温度场演示报告功能。切换复选框，代码和下载文件会同步更新。</p>
+    <img loading="lazy" src="plots/case-57.png" alt="零边界下正弦温度场的时空分布。"><a href="case-57.html">查看完整算例 →</a></div>
+    <div><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　57</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,t=np.meshgrid(*[np.linspace(0,1,201)]*2)
+heat(x,t,np.sin(np.pi*x)*np.exp(-.15*np.pi**2*t),&#x27;u&#x27;,ylabel=&#x27;t&#x27;)
+
+ps.save_figure(fig,&#x27;case-57.png&#x27;,auto_report=True,
+    title=&#x27;Heat conduction&#x27;,
+    caption=&#x27;Analytic reference / Space-time temperature field with zero boundary values.&#x27;,
+    description=&#x27;Diffusivity is 0.15. The center temperature decays as exp(−0.15π²t), with fixed zero endpoints.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,t=np.meshgrid(*[np.linspace(0,1,201)]*2)
+heat(x,t,np.sin(np.pi*x)*np.exp(-.15*np.pi**2*t),&#x27;u&#x27;,ylabel=&#x27;t&#x27;)
+
+fig.savefig(&#x27;case-57.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="57" href="plots/report-57.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-57.json" download>方程 JSON ↓</a><a href="plots/case-57.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-57.html">查看脚本生成的报告 ↗</a></div></div></div></section>
+    <div id="install" class="bar"><div><h2>更新到 PINOsolve</h2></div><a class="btn" href="install.html">安装说明 →</a></div>
+    <section class="geo" aria-label="地球物理">
+    <div class="geo-title"><h2>地球物理 · 波动方程</h2><span>预告</span></div>
+    <div class="geo-grid"><a class="geo-card" href="case-G01.html" data-geo="g01" data-tags="G01 双层介质中的波传播 Waves in a layered medium 分层 反射 透射 layered reflection transmission 波动方程 地球物理 geophysics">
+    <img src="plots/case-G01.png" loading="lazy" alt="两层波速分别为 1.5 和 2.5，震源位于上层的 (500, 20)。">
+    <div><small>G01　/　2D</small><h3>双层介质中的波传播</h3><span>查看题面与代码 ↗</span></div></a><a class="geo-card" href="case-G02.html" data-geo="g02" data-tags="G02 变速介质高斯脉冲 Gaussian pulse in a heterogeneous medium 高斯 混合 变速 声波 CPML acoustic gaussian CPML variable speed 波动方程 地球物理 geophysics">
+    <img src="plots/case-G02.png" loading="lazy" alt="四个高斯分量构成变速介质，星号标记初始脉冲中心。">
+    <div><small>G02　/　2D</small><h3>变速介质高斯脉冲</h3><span>查看题面与代码 ↗</span></div></a></div></section></div></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

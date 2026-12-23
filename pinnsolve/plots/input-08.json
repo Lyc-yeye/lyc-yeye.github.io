@@ -1,0 +1,12 @@
+{
+  "operator": "linear_EF",
+  "domain": {
+    "u": [
+      0,
+      1.4
+    ]
+  },
+  "branches": 3,
+  "frequencies": "k=0.01..5 (151), n*pi/10 (1..15), n*pi/4 (1..6)",
+  "normalization": "boundary energy amplitude=1"
+}

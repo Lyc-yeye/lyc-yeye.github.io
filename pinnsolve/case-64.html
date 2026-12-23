@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>静态玻色星 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-64-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#gravity">← 理论物理 / 引力</a><span>№ 64　·　题设与约束</span></div>
+    <h1>静态玻色星</h1><p>径向方程中显含半径的二次权重 r²c²。</p><div class="split study">
+    <figure><img src="plots/case-64.png" alt="径向方程中显含半径的二次权重 r²c²。"><figcaption>题设与约束　/　本图仅展示题设中的条件或系数，不代表完整数值解。</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>c = 0.2。原题要求标量场有一个内部节点，边界零点不能计入。此图只说明权重随半径的尺度变化。</p>
+    <b>定义域</b><p>r ∈ [0, 48]</p><b>未知量</b><p>b　·　h　·　u</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">2*r*D(b,r)=1-exp(2*b)+r**2*c**2*((exp(-2*h)+1)*exp(2*b)*u**2+D(u,r)**2)
+2*r*D(h,r)=exp(2*b)-1+r**2*c**2*((exp(-2*h)-1)*exp(2*b)*u**2+D(u,r)**2)
+r*D(u,r,2)+(1+exp(2*b)-r**2*exp(2*b)*c**2*u**2)*D(u,r)+r*exp(2*b)*(exp(-2*h)-1)*u=0</pre><h3>初值、边界与约束</h3><pre class="equations">r = 0    |    b=0
+r = 0    |    D(b,r)=0
+r = 0    |    D(h,r)=0
+r = 0    |    u=1
+r = 0    |    D(u,r)=0
+r = 48    |    u=0</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;name&quot;: &quot;stationary&quot;,
+  &quot;variables&quot;: [
+    &quot;r&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;b&quot;,
+    &quot;h&quot;,
+    &quot;u&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;c&quot;: 0.2
+  },
+  &quot;domain&quot;: {
+    &quot;r&quot;: [
+      0,
+      48.0
+    ]
+  },
+  &quot;equations&quot;: [
+    &quot;2*r*D(b,r)=1-exp(2*b)+r**2*c**2*((exp(-2*h)+1)*exp(2*b)*u**2+D(u,r)**2)&quot;,
+    &quot;2*r*D(h,r)=exp(2*b)-1+r**2*c**2*((exp(-2*h)-1)*exp(2*b)*u**2+D(u,r)**2)&quot;,
+    &quot;r*D(u,r,2)+(1+exp(2*b)-r**2*exp(2*b)*c**2*u**2)*D(u,r)+r*exp(2*b)*(exp(-2*h)-1)*u=0&quot;
+  ],
+  &quot;conditions&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 0
+      },
+      &quot;equation&quot;: &quot;b=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 0
+      },
+      &quot;equation&quot;: &quot;D(b,r)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 0
+      },
+      &quot;equation&quot;: &quot;D(h,r)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 0
+      },
+      &quot;equation&quot;: &quot;u=1&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 0
+      },
+      &quot;equation&quot;: &quot;D(u,r)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;r&quot;: 48.0
+      },
+      &quot;equation&quot;: &quot;u=0&quot;
+    }
+  ],
+  &quot;query_grid&quot;: [
+    257
+  ],
+  &quot;branch&quot;: {
+    &quot;field&quot;: &quot;u&quot;,
+    &quot;nodes&quot;: 1
+  }
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　64</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+r=np.linspace(0,48,321)
+line(r,.2**2*r**2,&#x27;r&#x27;,&#x27;Radial weight&#x27;)
+
+ps.save_figure(fig,&#x27;case-64.png&#x27;,auto_report=True,
+    title=&#x27;Static boson star&#x27;,
+    caption=&#x27;Prescribed input / coefficient / Explicit radial weight r²c² in the coupled equations.&#x27;,
+    description=&#x27;With c = 0.2, the scalar field must have one interior node. Boundary zeros are excluded. This chart illustrates the radial weight only.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+r=np.linspace(0,48,321)
+line(r,.2**2*r**2,&#x27;r&#x27;,&#x27;Radial weight&#x27;)
+
+fig.savefig(&#x27;case-64.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="64" href="plots/report-64.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-64.json" download>方程 JSON ↓</a><a href="plots/case-64.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-64.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

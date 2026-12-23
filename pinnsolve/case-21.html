@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>周期平流 · 速度 40 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-21-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#1">← 流体力学 / 一维</a><span>№ 21　·　解析参考</span></div>
+    <h1>周期平流 · 速度 40</h1><p>周期正弦波在时空平面上的平移轨迹。</p><div class="split study">
+    <figure><img src="plots/case-21.png" alt="周期正弦波在时空平面上的平移轨迹。"><figcaption>解析参考　/　该图依据解析式绘制，仅作独立参考，不参与训练。</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>参考相位为 x−40t。波幅保持不变，比较同一位置的峰值到达时间可以检查相位偏差。</p>
+    <b>定义域</b><p>t ∈ [0, 1]　·　x ∈ [0, 6.28319]</p><b>未知量</b><p>u</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">D(u,t)+40*D(u,x)=0</pre><h3>初值、边界与约束</h3><pre class="equations">{&quot;field&quot;: &quot;u&quot;, &quot;order&quot;: 0, &quot;periodic&quot;: &quot;x&quot;}
+t = 0    |    u=sin(x)</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;conditions&quot;: [
+    {
+      &quot;field&quot;: &quot;u&quot;,
+      &quot;order&quot;: 0,
+      &quot;periodic&quot;: &quot;x&quot;
+    },
+    {
+      &quot;equation&quot;: &quot;u=sin(x)&quot;,
+      &quot;on&quot;: {
+        &quot;t&quot;: 0
+      }
+    }
+  ],
+  &quot;domain&quot;: {
+    &quot;t&quot;: [
+      0,
+      1
+    ],
+    &quot;x&quot;: [
+      0,
+      6.283185307179586
+    ]
+  },
+  &quot;equations&quot;: [
+    &quot;D(u,t)+40*D(u,x)=0&quot;
+  ],
+  &quot;parameters&quot;: {},
+  &quot;query_grid&quot;: [
+    17,
+    17
+  ],
+  &quot;unknowns&quot;: [
+    &quot;u&quot;
+  ],
+  &quot;variables&quot;: [
+    &quot;x&quot;,
+    &quot;t&quot;
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　21</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,t=np.meshgrid(np.linspace(0,2*np.pi,281),np.linspace(0,1,241))
+heat(x,t,np.sin(x-40*t),&#x27;u&#x27;,ylabel=&#x27;t&#x27;)
+
+ps.save_figure(fig,&#x27;case-21.png&#x27;,auto_report=True,
+    title=&#x27;Periodic advection · speed 40&#x27;,
+    caption=&#x27;Analytic reference / Translation of a periodic sine wave in space and time.&#x27;,
+    description=&#x27;The reference phase is x−40t. The amplitude stays constant. Compare peak arrival times at a fixed location to detect phase drift.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,t=np.meshgrid(np.linspace(0,2*np.pi,281),np.linspace(0,1,241))
+heat(x,t,np.sin(x-40*t),&#x27;u&#x27;,ylabel=&#x27;t&#x27;)
+
+fig.savefig(&#x27;case-21.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="21" href="plots/report-21.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-21.json" download>方程 JSON ↓</a><a href="plots/case-21.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-21.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

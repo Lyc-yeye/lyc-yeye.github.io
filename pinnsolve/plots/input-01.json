@@ -1,0 +1,53 @@
+{
+  "conditions": [
+    {
+      "equation": "psi=exp(-(x-10)**2/8)",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "D(psi,t)=0",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "psi=0",
+      "on": {
+        "x": -100
+      }
+    },
+    {
+      "equation": "psi=0",
+      "on": {
+        "x": 200
+      }
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      150
+    ],
+    "x": [
+      -100,
+      200
+    ]
+  },
+  "equations": [
+    "D(psi,t,2)-D(psi,x,2)+((1-2/(2*(1+lambertw(exp(x/2-1)))))*(6/(2*(1+lambertw(exp(x/2-1))))**2-6/(2*(1+lambertw(exp(x/2-1))))**3))*psi=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    61,
+    31
+  ],
+  "unknowns": [
+    "psi"
+  ],
+  "variables": [
+    "x",
+    "t"
+  ]
+}

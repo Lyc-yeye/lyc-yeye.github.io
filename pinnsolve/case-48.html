@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethier–Steinman 三维流 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-48-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#3">← 流体力学 / 三维</a><span>№ 48　·　题设与约束</span></div>
+    <h1>Ethier–Steinman 三维流</h1><p>三维速度在 t = 0、z = 0 截面上的模值，流线只使用平面分量。</p><div class="split study">
+    <figure><img src="plots/case-48.png" alt="三维速度在 t = 0、z = 0 截面上的模值，流线只使用平面分量。"><figcaption>题设与约束　/　本图仅展示题设中的条件或系数，不代表完整数值解。</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>颜色包含垂直分量 w。平面流线只描述投影，不能代替三维粒子轨迹。</p>
+    <b>定义域</b><p>t ∈ [0, 1]　·　x ∈ [-1, 1]　·　y ∈ [-1, 1]　·　z ∈ [-1, 1]</p><b>未知量</b><p>u　·　v　·　w　·　p</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">D(u,t)+u*D(u,x)+v*D(u,y)+w*D(u,z)=-D(p,x)+1.0*(D(u,x,2)+D(u,y,2)+D(u,z,2))
+D(v,t)+u*D(v,x)+v*D(v,y)+w*D(v,z)=-D(p,y)+1.0*(D(v,x,2)+D(v,y,2)+D(v,z,2))
+D(w,t)+u*D(w,x)+v*D(w,y)+w*D(w,z)=-D(p,z)+1.0*(D(w,x,2)+D(w,y,2)+D(w,z,2))
+D(u,x)+D(v,y)+D(w,z)=0</pre><h3>初值、边界与约束</h3><pre class="equations">t = 0    |    u=-(exp(x)*sin(y+z)+exp(z)*cos(x+y))
+t = 0    |    v=-(exp(y)*sin(z+x)+exp(x)*cos(y+z))
+t = 0    |    w=-(exp(z)*sin(x+y)+exp(y)*cos(z+x))
+x = -1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+x = -1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+x = -1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+x = 1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+x = 1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+x = 1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+y = -1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+y = -1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+y = -1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+y = 1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+y = 1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+y = 1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+z = -1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+z = -1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+z = -1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+z = 1    |    u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)
+z = 1    |    v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)
+z = 1    |    w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)
+x = 0, y = 0, z = 0    |    p=-1.5*exp(-2*t)</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;conditions&quot;: [
+    {
+      &quot;equation&quot;: &quot;u=-(exp(x)*sin(y+z)+exp(z)*cos(x+y))&quot;,
+      &quot;on&quot;: {
+        &quot;t&quot;: 0
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=-(exp(y)*sin(z+x)+exp(x)*cos(y+z))&quot;,
+      &quot;on&quot;: {
+        &quot;t&quot;: 0
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=-(exp(z)*sin(x+y)+exp(y)*cos(z+x))&quot;,
+      &quot;on&quot;: {
+        &quot;t&quot;: 0
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;y&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: -1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)&quot;,
+      &quot;on&quot;: {
+        &quot;z&quot;: 1
+      }
+    },
+    {
+      &quot;equation&quot;: &quot;p=-1.5*exp(-2*t)&quot;,
+      &quot;on&quot;: {
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;z&quot;: 0
+      }
+    }
+  ],
+  &quot;domain&quot;: {
+    &quot;t&quot;: [
+      0,
+      1.0
+    ],
+    &quot;x&quot;: [
+      -1,
+      1
+    ],
+    &quot;y&quot;: [
+      -1,
+      1
+    ],
+    &quot;z&quot;: [
+      -1,
+      1
+    ]
+  },
+  &quot;equations&quot;: [
+    &quot;D(u,t)+u*D(u,x)+v*D(u,y)+w*D(u,z)=-D(p,x)+1.0*(D(u,x,2)+D(u,y,2)+D(u,z,2))&quot;,
+    &quot;D(v,t)+u*D(v,x)+v*D(v,y)+w*D(v,z)=-D(p,y)+1.0*(D(v,x,2)+D(v,y,2)+D(v,z,2))&quot;,
+    &quot;D(w,t)+u*D(w,x)+v*D(w,y)+w*D(w,z)=-D(p,z)+1.0*(D(w,x,2)+D(w,y,2)+D(w,z,2))&quot;,
+    &quot;D(u,x)+D(v,y)+D(w,z)=0&quot;
+  ],
+  &quot;parameters&quot;: {},
+  &quot;query_grid&quot;: [
+    9,
+    9,
+    9,
+    5
+  ],
+  &quot;unknowns&quot;: [
+    &quot;u&quot;,
+    &quot;v&quot;,
+    &quot;w&quot;,
+    &quot;p&quot;
+  ],
+  &quot;variables&quot;: [
+    &quot;x&quot;,
+    &quot;y&quot;,
+    &quot;z&quot;,
+    &quot;t&quot;
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　48</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Prescribed input / coefficient
+x,y=np.meshgrid(*[np.linspace(-1,1,201)]*2)
+u=-np.exp(x)*np.sin(y)-np.cos(x+y)
+v=-np.exp(y)*np.sin(x)-np.exp(x)*np.cos(y)
+w=-np.sin(x+y)-np.exp(y)*np.cos(x)
+heat(x,y,np.sqrt(u*u+v*v+w*w),&#x27;Speed&#x27;,u,v)
+
+ps.save_figure(fig,&#x27;case-48.png&#x27;,auto_report=True,
+    title=&#x27;Ethier–Steinman flow&#x27;,
+    caption=&#x27;Prescribed input / coefficient / Speed on z = 0 at t = 0 with in-plane streamlines.&#x27;,
+    description=&#x27;Color includes vertical velocity. The projected streamlines do not represent three-dimensional particle paths.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Prescribed input / coefficient
+x,y=np.meshgrid(*[np.linspace(-1,1,201)]*2)
+u=-np.exp(x)*np.sin(y)-np.cos(x+y)
+v=-np.exp(y)*np.sin(x)-np.exp(x)*np.cos(y)
+w=-np.sin(x+y)-np.exp(y)*np.cos(x)
+heat(x,y,np.sqrt(u*u+v*v+w*w),&#x27;Speed&#x27;,u,v)
+
+fig.savefig(&#x27;case-48.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="48" href="plots/report-48.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-48.json" download>方程 JSON ↓</a><a href="plots/case-48.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-48.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

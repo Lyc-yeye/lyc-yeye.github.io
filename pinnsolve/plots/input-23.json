@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "equation": "u=sqrt((x-0.5)**2+(y-0.75)**2)-0.15",
+      "on": {
+        "t": 0
+      }
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      8
+    ],
+    "x": [
+      0,
+      1
+    ],
+    "y": [
+      0,
+      1
+    ]
+  },
+  "equations": [
+    "D(u,t)-sin(pi*x)**2*sin(2*pi*y)*cos(pi*t/8)*D(u,x)+sin(2*pi*x)*sin(pi*y)**2*cos(pi*t/8)*D(u,y)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17,
+    17
+  ],
+  "unknowns": [
+    "u"
+  ],
+  "variables": [
+    "x",
+    "y",
+    "t"
+  ]
+}

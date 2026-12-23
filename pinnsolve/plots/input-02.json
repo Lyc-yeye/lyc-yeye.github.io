@@ -1,0 +1,54 @@
+{
+  "conditions": [
+    {
+      "equation": "P=A0*cos(2*pi*z)",
+      "on": {
+        "t": 1
+      }
+    },
+    {
+      "equation": "D(P,t)=B0*cos(2*pi*z)",
+      "on": {
+        "t": 1
+      }
+    },
+    {
+      "field": "P",
+      "order": 0,
+      "periodic": "z"
+    },
+    {
+      "field": "P",
+      "order": 1,
+      "periodic": "z"
+    }
+  ],
+  "domain": {
+    "t": [
+      1,
+      4
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "equations": [
+    "D(P,t,2)+1/t*D(P,t)-D(P,z,2)=0"
+  ],
+  "parameters": {
+    "A0": 0.22027690853993448,
+    "B0": 1.3344387924774692
+  },
+  "query_grid": [
+    65,
+    61
+  ],
+  "unknowns": [
+    "P"
+  ],
+  "variables": [
+    "z",
+    "t"
+  ]
+}

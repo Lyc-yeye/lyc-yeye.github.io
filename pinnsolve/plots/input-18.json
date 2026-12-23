@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "equation": "u=sin(2.1*pi*x)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "u=sin(2.1*pi*x)",
+      "on": {
+        "x": 1
+      }
+    }
+  ],
+  "domain": {
+    "x": [
+      -1,
+      1
+    ]
+  },
+  "equations": [
+    "u*D(u,x)-D(u,x,2)=(sin(2.1*pi*x))*(2.1*pi*cos(2.1*pi*x))-(-(2.1*pi)**2*sin(2.1*pi*x))"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17
+  ],
+  "unknowns": [
+    "u"
+  ],
+  "variables": [
+    "x"
+  ]
+}

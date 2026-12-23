@@ -1,0 +1,81 @@
+{
+  "conditions": [
+    {
+      "equation": "u=1-exp((20-sqrt(400+4*pi**2))*x)*cos(2*pi*y)",
+      "on": {
+        "x": -0.5
+      }
+    },
+    {
+      "equation": "v=(20-sqrt(400+4*pi**2))/(2*pi)*exp((20-sqrt(400+4*pi**2))*x)*sin(2*pi*y)",
+      "on": {
+        "x": -0.5
+      }
+    },
+    {
+      "equation": "u=1-exp((20-sqrt(400+4*pi**2))*x)*cos(2*pi*y)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "v=(20-sqrt(400+4*pi**2))/(2*pi)*exp((20-sqrt(400+4*pi**2))*x)*sin(2*pi*y)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "u=1-exp((20-sqrt(400+4*pi**2))*x)*cos(2*pi*y)",
+      "on": {
+        "y": -0.5
+      }
+    },
+    {
+      "equation": "v=(20-sqrt(400+4*pi**2))/(2*pi)*exp((20-sqrt(400+4*pi**2))*x)*sin(2*pi*y)",
+      "on": {
+        "y": -0.5
+      }
+    },
+    {
+      "equation": "u=1-exp((20-sqrt(400+4*pi**2))*x)*cos(2*pi*y)",
+      "on": {
+        "y": 1.5
+      }
+    },
+    {
+      "equation": "v=(20-sqrt(400+4*pi**2))/(2*pi)*exp((20-sqrt(400+4*pi**2))*x)*sin(2*pi*y)",
+      "on": {
+        "y": 1.5
+      }
+    }
+  ],
+  "domain": {
+    "x": [
+      -0.5,
+      1
+    ],
+    "y": [
+      -0.5,
+      1.5
+    ]
+  },
+  "equations": [
+    "u*D(u,x)+v*D(u,y)=-D(p,x)+0.025*(D(u,x,2)+D(u,y,2))",
+    "u*D(v,x)+v*D(v,y)=-D(p,y)+0.025*(D(v,x,2)+D(v,y,2))",
+    "D(u,x)+D(v,y)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17
+  ],
+  "unknowns": [
+    "u",
+    "v",
+    "p"
+  ],
+  "variables": [
+    "x",
+    "y"
+  ]
+}

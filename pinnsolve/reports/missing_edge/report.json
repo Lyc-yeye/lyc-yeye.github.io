@@ -1,0 +1,58 @@
+{
+  "method": "Physics-informed neural operator",
+  "version": "0.3.0a2",
+  "head": "diffusion",
+  "conditions": {
+    "status": "sampled",
+    "notes": [
+      "缺失的是函数条件。另列三组假设并分别检验候选解。这些补充不属于原题，也不穷尽所有解。"
+    ],
+    "family": {
+      "kind": "samples",
+      "parameter": "freeAmplitude",
+      "values": [
+        0.0,
+        -1.0,
+        1.0
+      ],
+      "supplement": [
+        {
+          "on": {
+            "x": 1
+          },
+          "equation": "u=(sin(pi * 1))+freeAmplitude*((t-(0))/(1))**2"
+        }
+      ],
+      "affine_response": true
+    },
+    "missing": [
+      "u @ x = 1"
+    ],
+    "uniqueness_proven": false
+  },
+  "rms": [
+    {
+      "pde/0": 0.0027284274261696654,
+      "condition/0": 0.0,
+      "condition/1": 0.0,
+      "condition/2": 0.0
+    },
+    {
+      "pde/0": 0.005563657238227546,
+      "condition/0": 0.0,
+      "condition/1": 0.0,
+      "condition/2": 0.0
+    },
+    {
+      "pde/0": 0.005789274768908482,
+      "condition/0": 0.0,
+      "condition/1": 0.0,
+      "condition/2": 0.0
+    }
+  ],
+  "worst_rms": 0.005789274768908482,
+  "converged": true,
+  "accuracy_verified": false,
+  "training_seconds": 25.75681560000521,
+  "replay_seconds": 0.899308000021847
+}

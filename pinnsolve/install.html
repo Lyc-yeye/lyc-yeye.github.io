@@ -1,1 +1,56 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html#install"><title>PINNSOLVE</title><a href="index.html#install">下载安装</a></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下载与安装 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="on" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="install-en.html">EN</a></div></header>
+<main><div class="notice"><div class="wrap"><b>换包提醒</b><span>PINOsolve 0.3.0a2 · Windows、macOS 和 Linux · CPython 3.11 起。请按系统下载新版。</span><a href="install.html">获取新包 →</a></div></div><div class="wrap reading"><section class="block"><small>DOWNLOAD　/　0.3.0a2</small>
+<h1>下载与安装</h1>
+<h2>选择你的系统</h2><p>选择标准版 64 位 CPython 3.11 及以上，并确认 PyTorch 支持你的系统和 Python 版本。Apple 芯片请选择原生 arm64 Python，Linux 需要 glibc。</p><div class="pkg-list"><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-win_amd64.whl" download>Windows x64 ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-win_amd64.whl</code></div><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-macosx_11_0_arm64.whl" download>macOS · Apple Silicon ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-macosx_11_0_arm64.whl</code></div><div class="pkg-row"><a href="https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/pinosolve-0.3.0a2-cp311-abi3-manylinux_2_17_x86_64.whl" download>Linux x86-64 ↓</a><span>Python 3.11+</span><code>python -m pip install ./pinosolve-0.3.0a2-cp311-abi3-manylinux_2_17_x86_64.whl</code></div></div><p>实测环境包括 Windows x64 的 Python 3.11–3.15、Apple M3 Pro 的 Python 3.13 和 Ubuntu x86-64（WSL）的 Python 3.12。Mac 使用 CPU 求解，配备兼容 NVIDIA 显卡的设备可选 CUDA。</p><div class="actions"><a class="outline" href="downloads/PINOsolve-34.zip" download>34 份绘图示例 ↓</a><a href="downloads/SHA256SUMS.txt">SHA-256 ↗</a></div>
+<h3>01　从旧版迁移</h3>
+<p>请先备份自己的算例和数据。若曾安装 0.3.0a1，建议在新虚拟环境中验证新版后再移除旧包。旧脚本请改用 import pinosolve as ps。旧模型目录不兼容。</p>
+<p>可用 pip list 核对安装名，使用 pip uninstall 加原发行包名卸载。未安装旧版可跳过。</p>
+<h3>02　安装本地 wheel</h3>
+<p>下载对应的 wheel，激活虚拟环境，在下载目录运行上方对应的安装命令，再运行下方命令检查版本。pip 会安装 PyTorch、NumPy、Matplotlib 和 Pillow。</p>
+<pre class="equations">python -c "import pinosolve as ps; print(ps.__version__)"</pre>
+<section class="block" id="solve"><small>SOLVE　/　LOCAL CPU</small>
+    <h2>输入方程，求解并回读</h2>
+    <p>只在本机运行。收敛标志反映物理残差检查，不是精度保证。</p><p>下方为安装新版求解包后的实测报告。缺少函数条件时的示例使用明确标注的补充假设，不能穷尽所有解。</p>
+    <div class="actions"><a href="reports/heat/report.html">指定条件 ↗</a><a href="reports/free/report.html">自由斜率 ↗</a><a href="reports/family/report.html">缺初值 ↗</a><a href="reports/missing_edge/report.html">缺边界 ↗</a></div>
+    <div class="settings"><label><input type="checkbox" id="solve-report" checked> 生成求解报告</label>
+    <label><input type="checkbox" id="solve-gif" checked> GIF</label></div>
+    <pre class="equations" id="solver-code">import pinosolve as ps
+
+q = ps.example(&quot;heat&quot;)
+q[&quot;parameters&quot;][&quot;k&quot;] = 0.12
+print(ps.diagnose(q))
+
+m = ps.solve(q, report=True, animation=True)
+print(m.converged, m.directory)
+print(m.predict([[0.5, 0.2]]))
+m2 = ps.load(m.directory)
+print(m2.predict([[0.5, 0.2]]))
+
+# A second problem with the initial function omitted
+q.pop(&quot;ic&quot;)
+family = ps.solve(q, report=True, animation=True)
+print(family.family, family.report_path)
+</pre>
+    <a href="solve-example.py" id="solver-file" download>下载当前求解代码 ↓</a></section><h3>03　选择报告输出</h3>
+<p>解压示例包，在解压目录任选一种运行。plot 脚本只生成 PNG。report 脚本生成 PNG 和可独立打开的 HTML。网页复选框会自动选择对应代码。</p>
+<pre class="equations">python plot-57.py
+python report-57.py</pre>
+<h3>04　给自己的网格数据生成动图</h3>
+<p>把已有场数据按题面坐标顺序传给 ps.report。示例使用解析温度场，返回报告路径并在同目录保存 GIF、PNG、原始数组和统计摘要。</p>
+<pre class="equations">import json
+from pathlib import Path
+import numpy as np
+import pinosolve as ps
+
+q = json.loads(Path("input-57.json").read_bytes())
+x = np.linspace(0, 1, 161)
+t = np.linspace(0, 1, 32)
+u = np.sin(np.pi*x[:, None]) * np.exp(-0.15*np.pi**2*t)
+page = ps.report(q, {"x": x, "t": t}, {"u": u})
+print(page)</pre>
+<a href="example/report.html">打开报告与动图示例 ↗</a>
+</section></div></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

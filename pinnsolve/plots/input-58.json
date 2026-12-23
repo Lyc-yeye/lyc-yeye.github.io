@@ -1,0 +1,36 @@
+{
+  "variables": [
+    "s"
+  ],
+  "unknowns": [
+    "v"
+  ],
+  "domain": {
+    "s": [
+      0,
+      1
+    ]
+  },
+  "parameters": {
+    "a": 0.7
+  },
+  "closure": {
+    "k": "1+a*s",
+    "f": "2*k-a*(1-2*s)"
+  },
+  "pde": "-k*D(v,s,2)-a*D(v,s)=f",
+  "bc": [
+    {
+      "on": {
+        "s": 0
+      },
+      "equation": "v=0"
+    },
+    {
+      "on": {
+        "s": 1
+      },
+      "equation": "v=0"
+    }
+  ]
+}

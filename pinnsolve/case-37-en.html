@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mixed waves · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery-en.html">Gallery</a><a class="" href="changes-en.html">Updates</a><a class="" href="install-en.html">Download</a><a href="en.html#join">Contact</a></nav><a class="lang" href="case-37.html">中文</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery-en.html#1">← Fluid mechanics / 1D</a><span>№ 37　·　Problem data</span></div>
+    <h1>Mixed waves</h1><p>Initial time 1.1, interface coord = 0.04, γ = 1.6.</p><div class="split study">
+    <figure><img src="plots/case-37.png" alt="Initial time 1.1, interface coord = 0.04, γ = 1.6."><figcaption>Problem data　/　This figure shows prescribed data or coefficients only.</figcaption></figure>
+    <div><small>HOW TO READ</small><h3>What to inspect</h3><p>Both velocities point toward the interface. Inspect the pressure maximum and front locations. Left and right states in density, velocity, pressure order are [0.8, 0.1, 0.7] and [0.2, -0.03, 0.15].</p>
+    <b>Domain</b><p>age ∈ [1.1, 1.3]　·　coord ∈ [-0.8, 0.8]</p><b>Unknowns</b><p>density　·　speed　·　pressure</p>
+    <a href="#python">Reproduce this figure ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>Equations and conditions</h2>
+    <pre class="equations">D(density,age)+D(density*speed,coord)=0
+D(density*speed,age)+D(density*speed**2+pressure,coord)=0
+D(pressure/(gas_k-1)+density*speed**2/2,age)+D(speed*(gas_k*pressure/(gas_k-1)+density*speed**2/2),coord)=0</pre><h3>Initial and boundary data</h3><pre class="equations">age = 1.1    |    density=0.8-0.6*step(coord-0.04)
+age = 1.1    |    speed=0.1-0.13*step(coord-0.04)
+age = 1.1    |    pressure=0.7-0.55*step(coord-0.04)
+coord = -0.8    |    D(density,coord)=0
+coord = -0.8    |    D(speed,coord)=0
+coord = -0.8    |    D(pressure,coord)=0
+coord = 0.8    |    D(density,coord)=0
+coord = 0.8    |    D(speed,coord)=0
+coord = 0.8    |    D(pressure,coord)=0</pre>
+    <details><summary>Full input, parameters and closures</summary><pre>{
+  &quot;variables&quot;: [
+    &quot;age&quot;,
+    &quot;coord&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;density&quot;,
+    &quot;speed&quot;,
+    &quot;pressure&quot;
+  ],
+  &quot;domain&quot;: {
+    &quot;age&quot;: [
+      1.1,
+      1.3
+    ],
+    &quot;coord&quot;: [
+      -0.8,
+      0.8
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;gas_k&quot;: 1.6
+  },
+  &quot;equations&quot;: [
+    &quot;D(density,age)+D(density*speed,coord)=0&quot;,
+    &quot;D(density*speed,age)+D(density*speed**2+pressure,coord)=0&quot;,
+    &quot;D(pressure/(gas_k-1)+density*speed**2/2,age)+D(speed*(gas_k*pressure/(gas_k-1)+density*speed**2/2),coord)=0&quot;
+  ],
+  &quot;conditions&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;age&quot;: 1.1
+      },
+      &quot;equation&quot;: &quot;density=0.8-0.6*step(coord-0.04)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;age&quot;: 1.1
+      },
+      &quot;equation&quot;: &quot;speed=0.1-0.13*step(coord-0.04)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;age&quot;: 1.1
+      },
+      &quot;equation&quot;: &quot;pressure=0.7-0.55*step(coord-0.04)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: -0.8
+      },
+      &quot;equation&quot;: &quot;D(density,coord)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: -0.8
+      },
+      &quot;equation&quot;: &quot;D(speed,coord)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: -0.8
+      },
+      &quot;equation&quot;: &quot;D(pressure,coord)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: 0.8
+      },
+      &quot;equation&quot;: &quot;D(density,coord)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: 0.8
+      },
+      &quot;equation&quot;: &quot;D(speed,coord)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;coord&quot;: 0.8
+      },
+      &quot;equation&quot;: &quot;D(pressure,coord)=0&quot;
+    }
+  ],
+  &quot;query_grid&quot;: [
+    21,
+    401
+  ]
+}</pre></details>
+    </section>
+    <p><a href="en.html#solve">See solver and family examples →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>Reproduce the 2D plot</h2>
+    <a href="install-en.html">Install PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> Generate report</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">Install PINOsolve for HTML reports. The PNG-only script uses NumPy and Matplotlib.</p>
+    <div class="terminal"><div><span>Python　 /　37</span><button class="copy" type="button">Copy</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+x=np.array([-0.8,0.04,0.04,0.8])
+L,R=np.array([0.8, 0.1, 0.7]),np.array([0.2, -0.03, 0.15])
+line(x,np.array([L,L,R,R]).T,&#x27;coord&#x27;,[&#x27;Density&#x27;,&#x27;Velocity&#x27;,&#x27;Pressure&#x27;])
+
+ps.save_figure(fig,&#x27;case-37.png&#x27;,auto_report=True,
+    title=&#x27;Mixed waves&#x27;,
+    caption=&#x27;Prescribed input / coefficient / Initial time 1.1, interface coord = 0.04, γ = 1.6.&#x27;,
+    description=&#x27;Both velocities point toward the interface. Inspect the pressure maximum and front locations. Left and right states in density, velocity, pressure order are [0.8, 0.1, 0.7] and [0.2, -0.03, 0.15].&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+ax.set_axisbelow(True)
+ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
+def line(x,ys,axis,field):
+    if isinstance(field,str):
+        ax.plot(x,ys,lw=2.6)
+        ax.set_ylabel(field)
+    else:
+        for y,name in zip(ys,field):
+            ax.plot(x,y,label=name,lw=2.4)
+        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
+                  bbox_to_anchor=(.5,1))
+    ax.set_xlabel(axis)
+    ax.margins(x=.025,y=.12)
+
+# Prescribed input / coefficient
+x=np.array([-0.8,0.04,0.04,0.8])
+L,R=np.array([0.8, 0.1, 0.7]),np.array([0.2, -0.03, 0.15])
+line(x,np.array([L,L,R,R]).T,&#x27;coord&#x27;,[&#x27;Density&#x27;,&#x27;Velocity&#x27;,&#x27;Pressure&#x27;])
+
+fig.savefig(&#x27;case-37.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="37" href="plots/report-37.py" download>Download Python ↓</a>
+    <a href="plots/input-37.json" download>Input JSON ↓</a><a href="plots/case-37.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-37.html">Script output ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>Research & collaboration</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">Homepage ↗</a></p></div></footer></body></html>

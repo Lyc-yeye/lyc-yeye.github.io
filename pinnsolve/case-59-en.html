@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reaction–diffusion · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery-en.html">Gallery</a><a class="" href="changes-en.html">Updates</a><a class="" href="install-en.html">Download</a><a href="en.html#join">Contact</a></nav><a class="lang" href="case-59.html">中文</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery-en.html#2">← Fluid mechanics / 2D</a><span>№ 59　·　Analytic reference</span></div>
+    <h1>Reaction–diffusion</h1><p>Manufactured solution on a unit square with zero edges.</p><div class="split study">
+    <figure><img src="plots/case-59.png" alt="Manufactured solution on a unit square with zero edges."><figcaption>Analytic reference　/　Analytic evaluation for independent reference only. No training labels.</figcaption></figure>
+    <div><small>HOW TO READ</small><h3>What to inspect</h3><p>The reaction coefficient is 2.3. A central maximum of 1/16 provides a scale check.</p>
+    <b>Domain</b><p>x ∈ [0, 1]　·　y ∈ [0, 1]</p><b>Unknowns</b><p>u</p>
+    <a href="#python">Reproduce this figure ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>Equations and conditions</h2>
+    <pre class="equations">-D(u,x,2)-D(u,y,2)+b*u=f</pre><h3>Initial and boundary data</h3><pre class="equations">x = 0    |    u=0
+x = 1    |    u=0
+y = 0    |    u=0
+y = 1    |    u=0</pre>
+    <details><summary>Full input, parameters and closures</summary><pre>{
+  &quot;variables&quot;: [
+    &quot;x&quot;,
+    &quot;y&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;u&quot;
+  ],
+  &quot;domain&quot;: {
+    &quot;x&quot;: [
+      0,
+      1
+    ],
+    &quot;y&quot;: [
+      0,
+      1
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;b&quot;: 2.3
+  },
+  &quot;closure&quot;: {
+    &quot;f&quot;: &quot;2*xx+2*yy+b*xx*yy&quot;,
+    &quot;xx&quot;: &quot;x*(1-x)&quot;,
+    &quot;yy&quot;: &quot;y*(1-y)&quot;
+  },
+  &quot;pde&quot;: &quot;-D(u,x,2)-D(u,y,2)+b*u=f&quot;,
+  &quot;bc&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: 0
+      },
+      &quot;equation&quot;: &quot;u=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: 1
+      },
+      &quot;equation&quot;: &quot;u=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;y&quot;: 0
+      },
+      &quot;equation&quot;: &quot;u=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;y&quot;: 1
+      },
+      &quot;equation&quot;: &quot;u=0&quot;
+    }
+  ]
+}</pre></details>
+    </section>
+    <p><a href="en.html#solve">See solver and family examples →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>Reproduce the 2D plot</h2>
+    <a href="install-en.html">Install PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> Generate report</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">Install PINOsolve for HTML reports. The PNG-only script uses NumPy and Matplotlib.</p>
+    <div class="terminal"><div><span>Python　 /　59</span><button class="copy" type="button">Copy</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,y=np.meshgrid(*[np.linspace(0,1,201)]*2)
+heat(x,y,x*(1-x)*y*(1-y),&#x27;u&#x27;)
+
+ps.save_figure(fig,&#x27;case-59.png&#x27;,auto_report=True,
+    title=&#x27;Reaction–diffusion&#x27;,
+    caption=&#x27;Analytic reference / Manufactured solution on a unit square with zero edges.&#x27;,
+    description=&#x27;The reaction coefficient is 2.3. A central maximum of 1/16 provides a scale check.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel=&#x27;y&#x27;):
+    colors=[&#x27;#142b62&#x27;,&#x27;#185595&#x27;,&#x27;#209eae&#x27;,&#x27;#91dfcb&#x27;,
+            &#x27;#f8ecb6&#x27;,&#x27;#ffb367&#x27;,&#x27;#e55339&#x27;,&#x27;#851e40&#x27;]
+    cmap=LinearSegmentedColormap.from_list(&#x27;field&#x27;,colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading=&#x27;gouraud&#x27;,cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color=&#x27;#ffffffbb&#x27;,
+                      linewidth=.86,arrowsize=.78)
+    if ylabel==&#x27;y&#x27;:
+        ax.set_aspect(&#x27;equal&#x27;)
+    ax.set(xlabel=&#x27;x&#x27;,ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor(&#x27;C&#x27;)
+
+# Analytic reference
+x,y=np.meshgrid(*[np.linspace(0,1,201)]*2)
+heat(x,y,x*(1-x)*y*(1-y),&#x27;u&#x27;)
+
+fig.savefig(&#x27;case-59.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="59" href="plots/report-59.py" download>Download Python ↓</a>
+    <a href="plots/input-59.json" download>Input JSON ↓</a><a href="plots/case-59.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-59.html">Script output ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>Research & collaboration</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">Homepage ↗</a></p></div></footer></body></html>

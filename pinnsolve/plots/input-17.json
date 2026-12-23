@@ -1,0 +1,79 @@
+{
+  "conditions": [
+    {
+      "equation": "u=sin(x**2+y**2)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "v=cos(x**2)*tanh(8*y**2)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "u=sin(x**2+y**2)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "v=cos(x**2)*tanh(8*y**2)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "u=sin(x**2+y**2)",
+      "on": {
+        "y": -1
+      }
+    },
+    {
+      "equation": "v=cos(x**2)*tanh(8*y**2)",
+      "on": {
+        "y": -1
+      }
+    },
+    {
+      "equation": "u=sin(x**2+y**2)",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "v=cos(x**2)*tanh(8*y**2)",
+      "on": {
+        "y": 1
+      }
+    }
+  ],
+  "domain": {
+    "x": [
+      -1,
+      1
+    ],
+    "y": [
+      -1,
+      1
+    ]
+  },
+  "equations": [
+    "u*D(u,x)+v*D(u,y)-D(u,x,2)-D(u,y,2)=2*(x*sin(x**2+y**2)+y*cos(x**2)*tanh(8*y**2))*cos(x**2+y**2)-4*cos(x**2+y**2)+4*(x**2+y**2)*sin(x**2+y**2)",
+    "u*D(v,x)+v*D(v,y)-D(v,x,2)-D(v,y,2)=-2*x*sin(x**2+y**2)*sin(x**2)*tanh(8*y**2)+16*y*cos(x**2)*tanh(8*y**2)*cos(x**2)*(1-tanh(8*y**2)**2)+(2*sin(x**2)+4*x**2*cos(x**2))*tanh(8*y**2)-cos(x**2)*(1-tanh(8*y**2)**2)*(16-512*y**2*tanh(8*y**2))"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17
+  ],
+  "unknowns": [
+    "u",
+    "v"
+  ],
+  "variables": [
+    "x",
+    "y"
+  ]
+}

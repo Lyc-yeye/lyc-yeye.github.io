@@ -1,8 +1,124 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>算例馆 · PINNSOLVE</title><link rel="stylesheet" href="style.css?v=1217"></head><body>
-<header><nav class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg> PINNSOLVE</a>
-<div class="nav"><a href="gallery.html">算例馆</a><a href="index.html#examples">使用示例</a><a href="index.html#install">下载</a><a href="index.html#join">合作</a></div><a class="lang" id="lang" href="gallery-en.html">English</a></nav></header>
-<main class="gallery"><div class="wrap"><div class="line"><div><small>PINNSOLVE　/　ARCHIVE</small><h2>算例馆</h2></div><div class="note">64 条算例 · 58 条在各自范围内通过 · 6 条受限 · 含参数变体和不同观测量</div></div>
- <div class="line" style="margin-top:14px"><div class="line"><button id="allCases">全部 64 条</button><button id="newCases">本次更新 · 8 条</button></div><a href="downloads/PINNSOLVE-0.3.0a1-examples.zip">下载本次 8 组输入与结果 ↓</a></div><div class="atlas"><aside class="side"><input type="search" id="search" placeholder="搜索名称、方程或作者" aria-label="搜索"><div class="line"><select id="filter" aria-label="范围"><option value="all">全部记录</option><option value="0.3.0a1">本次更新</option><option value="diffusion">扩散方程</option><option value="theory">理论物理</option><option value="fluid">流体力学</option><option value="verified">通过</option><option value="limited">受限</option></select><code id="count"></code></div><div id="list"></div></aside>
- <article class="entry" id="entry"><noscript>请启用 JavaScript 查看交互图。</noscript></article></div></div></main><script src="cases.js"></script><script src="update64.js?v=030a1"></script><script src="gallery64.js?v=030a1"></script>
-<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></div></footer>
-<script>document.getElementById('lang').onclick=function(){this.href=this.href.split('?')[0].split('#')[0]+location.search+location.hash}</script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>算例馆 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="gallery-en.html">EN</a></div></header>
+<main><div class="wrap gallery"><section class="block library"><h1>算例馆</h1>
+    <div class="filters" role="group" aria-label="按学科筛选"><button class="subject" data-filter="all">全部</button><div class="sector" data-sector="physics">
+        <button class="subject" data-filter="physics">理论物理</button>
+        <div role="group" aria-label="理论物理" class="subtopics"><button data-filter="holo">全息</button><button data-filter="gravity">引力</button></div></div><div class="sector" data-sector="fluids">
+        <button class="subject" data-filter="fluids">流体力学</button>
+        <div role="group" aria-label="流体力学" class="subtopics"><button data-filter="1">一维</button><button data-filter="2">二维</button><button data-filter="3">三维</button></div></div><div class="sector" data-sector="geophysics">
+        <button class="subject" data-filter="geophysics">地球物理</button>
+        <div role="group" aria-label="地球物理" class="subtopics"><button data-filter="g01">双层介质</button><button data-filter="g02">变速介质</button></div></div></div>
+    <div class="search"><input type="search" placeholder="输入编号、题名或关键词" aria-label="搜索算例"><span aria-live="polite" id="count"></span><a href="downloads/PINOsolve-34.zip" download>打包下载 34 题 ↓</a></div>
+    <div class="cards"><a class="card" id="c08" data-legacy="holo_qnm" data-group="holo" data-tags="08 黑膜准正常模 Black brane quasinormal modes 理论物理 全息 " href="case-08.html">
+    <div class="tag"><span>№ 08　/　理论物理 · 全息</span><span>↗</span></div>
+    <img src="plots/case-08.png" alt="三条正实频分支的色散曲线，取等距子网格的 151 个波数。" loading="lazy" width="480" height="300">
+    <strong>黑膜准正常模</strong></a><a class="card" id="c60" data-legacy="h_0.25_1" data-group="holo" data-tags="60 全息电导率 · q = 2 Holographic conductivity · q = 2 理论物理 全息 " href="case-60.html">
+    <div class="tag"><span>№ 60　/　理论物理 · 全息</span><span>↗</span></div>
+    <img src="plots/case-60.png" alt="七个指定频率下的复电导率，横轴为对数频率。" loading="lazy" width="480" height="300">
+    <strong>全息电导率 · q = 2</strong></a><a class="card" id="c61" data-legacy="h_0.0625_1" data-group="holo" data-tags="61 全息电导率 · q = 4 Holographic conductivity · q = 4 理论物理 全息 " href="case-61.html">
+    <div class="tag"><span>№ 61　/　理论物理 · 全息</span><span>↗</span></div>
+    <img src="plots/case-61.png" alt="七个指定频率下的复电导率，横轴为对数频率。" loading="lazy" width="480" height="300">
+    <strong>全息电导率 · q = 4</strong></a><a class="card" id="c01" data-legacy="ringdown" data-group="gravity" data-tags="01 黑洞铃宕 Black hole ringdown 理论物理 引力 " href="case-01.html">
+    <div class="tag"><span>№ 01　/　理论物理 · 引力</span><span>↗</span></div>
+    <img src="plots/case-01.png" alt="高斯脉冲的初始位移，局部放大至 x ∈ [−6, 26]。" loading="lazy" width="480" height="300">
+    <strong>黑洞铃宕</strong></a><a class="card" id="c02" data-legacy="gowdy" data-group="gravity" data-tags="02 极化 Gowdy 时空 Polarized Gowdy spacetime 理论物理 引力 " href="case-02.html">
+    <div class="tag"><span>№ 02　/　理论物理 · 引力</span><span>↗</span></div>
+    <img src="plots/case-02.png" alt="同一周期内的场值和时间导数。" loading="lazy" width="480" height="300">
+    <strong>极化 Gowdy 时空</strong></a><a class="card" id="c03" data-legacy="scalarization" data-group="gravity" data-tags="03 黑洞自发标量化 Spontaneous scalarization 理论物理 引力 " href="case-03.html">
+    <div class="tag"><span>№ 03　/　理论物理 · 引力</span><span>↗</span></div>
+    <img src="plots/case-03.png" alt="最高阶导数系数 1−z 和耦合权重 0.75z²。" loading="lazy" width="480" height="300">
+    <strong>黑洞自发标量化</strong></a><a class="card" id="c04" data-legacy="tov_interior" data-group="gravity" data-tags="04 相对论恒星内区 Relativistic stellar interior 理论物理 引力 " href="case-04.html">
+    <div class="tag"><span>№ 04　/　理论物理 · 引力</span><span>↗</span></div>
+    <img src="plots/case-04.png" alt="从近中心向外的质量函数，401 个径向采样点。" loading="lazy" width="480" height="300">
+    <strong>相对论恒星内区</strong></a><a class="card" id="c64" data-legacy="old" data-group="gravity" data-tags="64 静态玻色星 Static boson star 理论物理 引力 " href="case-64.html">
+    <div class="tag"><span>№ 64　/　理论物理 · 引力</span><span>↗</span></div>
+    <img src="plots/case-64.png" alt="径向方程中显含半径的二次权重 r²c²。" loading="lazy" width="480" height="300">
+    <strong>静态玻色星</strong></a><a class="card" id="c16" data-legacy="burgers1" data-group="1" data-tags="16 黏性 Burgers 方程 Viscous Burgers equation 流体力学 一维 " href="case-16.html">
+    <div class="tag"><span>№ 16　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-16.png" alt="初始正弦波与零值端点。" loading="lazy" width="480" height="300">
+    <strong>黏性 Burgers 方程</strong></a><a class="card" id="c18" data-legacy="b_sin" data-group="1" data-tags="18 受迫 Burgers · 正弦剖面 Forced Burgers · sine 流体力学 一维 " href="case-18.html">
+    <div class="tag"><span>№ 18　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-18.png" alt="频率参数为 2.1π 的参考剖面。" loading="lazy" width="480" height="300">
+    <strong>受迫 Burgers · 正弦剖面</strong></a><a class="card" id="c19" data-legacy="b_poly" data-group="1" data-tags="19 受迫 Burgers · 多项式包络 Forced Burgers · envelope 流体力学 一维 " href="case-19.html">
+    <div class="tag"><span>№ 19　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-19.png" alt="加入 1−x² 包络后的参考剖面。" loading="lazy" width="480" height="300">
+    <strong>受迫 Burgers · 多项式包络</strong></a><a class="card" id="c20" data-legacy="adv30" data-group="1" data-tags="20 周期平流 · 速度 30 Periodic advection · speed 30 流体力学 一维 " href="case-20.html">
+    <div class="tag"><span>№ 20　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-20.png" alt="周期正弦波在时空平面上的平移轨迹。" loading="lazy" width="480" height="300">
+    <strong>周期平流 · 速度 30</strong></a><a class="card" id="c21" data-legacy="adv40" data-group="1" data-tags="21 周期平流 · 速度 40 Periodic advection · speed 40 流体力学 一维 " href="case-21.html">
+    <div class="tag"><span>№ 21　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-21.png" alt="周期正弦波在时空平面上的平移轨迹。" loading="lazy" width="480" height="300">
+    <strong>周期平流 · 速度 40</strong></a><a class="card" id="c28" data-legacy="colliding_outside_scope" data-group="1" data-tags="28 碰撞流 Colliding streams 流体力学 一维 " href="case-28.html">
+    <div class="tag"><span>№ 28　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-28.png" alt="初始时刻 0.17，间断位置 x = 0.02，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>碰撞流</strong></a><a class="card" id="c29" data-legacy="sod" data-group="1" data-tags="29 Sod 激波管 Sod shock tube 流体力学 一维 " href="case-29.html">
+    <div class="tag"><span>№ 29　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-29.png" alt="初始时刻 0，间断位置 x = 0，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>Sod 激波管</strong></a><a class="card" id="c30" data-legacy="opposing" data-group="1" data-tags="30 对向双激波 Opposing shocks 流体力学 一维 " href="case-30.html">
+    <div class="tag"><span>№ 30　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-30.png" alt="初始时刻 0.17，间断位置 x = 0，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>对向双激波</strong></a><a class="card" id="c31" data-legacy="expanding" data-group="1" data-tags="31 双稀疏波 Double rarefaction 流体力学 一维 " href="case-31.html">
+    <div class="tag"><span>№ 31　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-31.png" alt="初始时刻 0.17，间断位置 x = 0，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>双稀疏波</strong></a><a class="card" id="c34" data-legacy="outward_asymmetric" data-group="1" data-tags="34 非对称发散流 Asymmetric expansion 流体力学 一维 " href="case-34.html">
+    <div class="tag"><span>№ 34　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-34.png" alt="初始时刻 0.17，间断位置 x = 0.25，γ = 1.6。" loading="lazy" width="480" height="300">
+    <strong>非对称发散流</strong></a><a class="card" id="c35" data-legacy="outward_shifted" data-group="1" data-tags="35 偏移发散流 Offset expansion 流体力学 一维 " href="case-35.html">
+    <div class="tag"><span>№ 35　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-35.png" alt="初始时刻 0.17，间断位置 x = -0.2，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>偏移发散流</strong></a><a class="card" id="c37" data-legacy="independent_euler_v4" data-group="1" data-tags="37 混合波 Mixed waves 流体力学 一维 " href="case-37.html">
+    <div class="tag"><span>№ 37　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-37.png" alt="初始时刻 1.1，间断位置 coord = 0.04，γ = 1.6。" loading="lazy" width="480" height="300">
+    <strong>混合波</strong></a><a class="card" id="c39" data-legacy="strong_100" data-group="1" data-tags="39 强压比激波管 High pressure ratio 流体力学 一维 " href="case-39.html">
+    <div class="tag"><span>№ 39　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-39.png" alt="初始时刻 0.17，间断位置 x = -0.05，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>强压比激波管</strong></a><a class="card" id="c42" data-legacy="fresh_reverse" data-group="1" data-tags="42 反向高压比输入 Reversed pressure jump 流体力学 一维 " href="case-42.html">
+    <div class="tag"><span>№ 42　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-42.png" alt="初始时刻 0.17，间断位置 x = -0.27，γ = 1.5。" loading="lazy" width="480" height="300">
+    <strong>反向高压比输入</strong></a><a class="card" id="c44" data-legacy="renamed_sod" data-group="1" data-tags="44 Sod 激波管 · 同题复核 Sod · duplicate input 流体力学 一维 " href="case-44.html">
+    <div class="tag"><span>№ 44　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-44.png" alt="初始时刻 0，间断位置 x = 0，γ = 1.4。" loading="lazy" width="480" height="300">
+    <strong>Sod 激波管 · 同题复核</strong></a><a class="card" id="c50" data-legacy="viscous" data-group="1" data-tags="50 一维黏性激波 Viscous shock profile 流体力学 一维 " href="case-50.html">
+    <div class="tag"><span>№ 50　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-50.png" alt="稳态守恒关系给出的密度与速度约束，横轴为速度。" loading="lazy" width="480" height="300">
+    <strong>一维黏性激波</strong></a><a class="card" id="c57" data-legacy="heat" data-group="1" data-tags="57 一维热传导 Heat conduction 流体力学 一维 传热 扩散 heat diffusion" href="case-57.html">
+    <div class="tag"><span>№ 57　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-57.png" alt="零边界下正弦温度场的时空分布。" loading="lazy" width="480" height="300">
+    <strong>一维热传导</strong></a><a class="card" id="c58" data-legacy="new1" data-group="1" data-tags="58 变系数扩散 Variable diffusion 流体力学 一维 传热 扩散 heat diffusion" href="case-58.html">
+    <div class="tag"><span>№ 58　/　流体力学 · 一维</span><span>↗</span></div>
+    <img src="plots/case-58.png" alt="比较参考剖面与空间变化的扩散系数。" loading="lazy" width="480" height="300">
+    <strong>变系数扩散</strong></a><a class="card" id="c13" data-legacy="taylor_green_500" data-group="2" data-tags="13 Taylor–Green 涡 Taylor–Green vortex 流体力学 二维 " href="case-13.html">
+    <div class="tag"><span>№ 13　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-13.png" alt="初始涡量与流线。颜色表示涡量的正负，箭头指示旋转方向。" loading="lazy" width="480" height="300">
+    <strong>Taylor–Green 涡</strong></a><a class="card" id="c14" data-legacy="kovasznay_40" data-group="2" data-tags="14 Kovasznay 流 Kovasznay flow 流体力学 二维 " href="case-14.html">
+    <div class="tag"><span>№ 14　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-14.png" alt="Re = 40 时的水平速度及流线。" loading="lazy" width="480" height="300">
+    <strong>Kovasznay 流</strong></a><a class="card" id="c15" data-legacy="channel_1" data-group="2" data-tags="15 平面通道流 Plane channel flow 流体力学 二维 " href="case-15.html">
+    <div class="tag"><span>№ 15　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-15.png" alt="入口流速随通道高度变化。" loading="lazy" width="480" height="300">
+    <strong>平面通道流</strong></a><a class="card" id="c17" data-legacy="burgers2_mms" data-group="2" data-tags="17 二维耦合 Burgers 方程 Coupled Burgers equations 流体力学 二维 " href="case-17.html">
+    <div class="tag"><span>№ 17　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-17.png" alt="制造解的速度模及其流线。" loading="lazy" width="480" height="300">
+    <strong>二维耦合 Burgers 方程</strong></a><a class="card" id="c22" data-legacy="transport15" data-group="2" data-tags="22 稳态输运 · 内线条件 Steady transport · interior data 流体力学 二维 " href="case-22.html">
+    <div class="tag"><span>№ 22　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-22.png" alt="满足 x = 0 内线约束的周期参考场。" loading="lazy" width="480" height="300">
+    <strong>稳态输运 · 内线条件</strong></a><a class="card" id="c23" data-legacy="vortex" data-group="2" data-tags="23 涡旋输运 · 水平集 Vortex transport · level set 流体力学 二维 " href="case-23.html">
+    <div class="tag"><span>№ 23　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-23.png" alt="初始有符号距离和给定速度场，白色圆周为零水平集。" loading="lazy" width="480" height="300">
+    <strong>涡旋输运 · 水平集</strong></a><a class="card" id="c59" data-legacy="new2" data-group="2" data-tags="59 二维反应扩散 Reaction–diffusion 流体力学 二维 传热 扩散 heat diffusion" href="case-59.html">
+    <div class="tag"><span>№ 59　/　流体力学 · 二维</span><span>↗</span></div>
+    <img src="plots/case-59.png" alt="单位方形内的制造解，四条边上均为零。" loading="lazy" width="480" height="300">
+    <strong>二维反应扩散</strong></a><a class="card" id="c48" data-legacy="ethier" data-group="3" data-tags="48 Ethier–Steinman 三维流 Ethier–Steinman flow 流体力学 三维 " href="case-48.html">
+    <div class="tag"><span>№ 48　/　流体力学 · 三维</span><span>↗</span></div>
+    <img src="plots/case-48.png" alt="三维速度在 t = 0、z = 0 截面上的模值，流线只使用平面分量。" loading="lazy" width="480" height="300">
+    <strong>Ethier–Steinman 三维流</strong></a></div>
+    <section class="geo" aria-label="地球物理">
+    <div class="geo-title"><h2>地球物理 · 波动方程</h2><span>预告</span></div>
+    <div class="geo-grid"><a class="geo-card" href="case-G01.html" data-geo="g01" data-tags="G01 双层介质中的波传播 Waves in a layered medium 分层 反射 透射 layered reflection transmission 波动方程 地球物理 geophysics">
+    <img src="plots/case-G01.png" loading="lazy" alt="两层波速分别为 1.5 和 2.5，震源位于上层的 (500, 20)。">
+    <div><small>G01　/　2D</small><h3>双层介质中的波传播</h3><span>查看题面与代码 ↗</span></div></a><a class="geo-card" href="case-G02.html" data-geo="g02" data-tags="G02 变速介质高斯脉冲 Gaussian pulse in a heterogeneous medium 高斯 混合 变速 声波 CPML acoustic gaussian CPML variable speed 波动方程 地球物理 geophysics">
+    <img src="plots/case-G02.png" loading="lazy" alt="四个高斯分量构成变速介质，星号标记初始脉冲中心。">
+    <div><small>G02　/　2D</small><h3>变速介质高斯脉冲</h3><span>查看题面与代码 ↗</span></div></a></div></section></section></div></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

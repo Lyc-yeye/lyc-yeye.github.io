@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "T": 1.0,
+      "asymptote": "left",
+      "rho": 1.0,
+      "u": 2.3664319132398464
+    },
+    {
+      "asymptote": "right",
+      "branch": "compressed"
+    },
+    {
+      "equation": "u=1.6269219403523942",
+      "on": {
+        "x": 0
+      }
+    }
+  ],
+  "domain": {
+    "x": [
+      -2.0,
+      2.0
+    ]
+  },
+  "equations": [
+    "D(rho*u,x)=0",
+    "D(rho*u**2+p-4*0.05*D(u,x)/3,x)=0",
+    "D(rho*u*(1.4*T/(1.4-1)+u**2/2)-4*0.05*u*D(u,x)/3-0.05*1.4/((1.4-1)*0.75)*D(T,x),x)=0",
+    "p=rho*T"
+  ],
+  "parameters": {},
+  "query_grid": [
+    257
+  ],
+  "unknowns": [
+    "rho",
+    "u",
+    "T",
+    "p"
+  ],
+  "variables": [
+    "x"
+  ]
+}

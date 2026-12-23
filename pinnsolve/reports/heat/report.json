@@ -1,0 +1,27 @@
+{
+  "method": "Physics-informed neural operator",
+  "version": "0.3.0a2",
+  "head": "diffusion",
+  "conditions": {
+    "status": "unchecked",
+    "notes": [
+      "未证明适定性。候选解仍需独立校验。"
+    ],
+    "family": null,
+    "missing": [],
+    "uniqueness_proven": false
+  },
+  "rms": [
+    {
+      "pde/0": 0.0013641486220405286,
+      "condition/0": 0.0,
+      "condition/1": 0.0,
+      "condition/2": 1.2246467991473532e-16
+    }
+  ],
+  "worst_rms": 0.0013641486220405286,
+  "converged": true,
+  "accuracy_verified": false,
+  "training_seconds": 4.378450699994573,
+  "replay_seconds": 0.30904829999781214
+}

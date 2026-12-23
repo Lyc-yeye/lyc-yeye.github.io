@@ -1,0 +1,181 @@
+{
+  "conditions": [
+    {
+      "equation": "u=-(exp(x)*sin(y+z)+exp(z)*cos(x+y))",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "v=-(exp(y)*sin(z+x)+exp(x)*cos(y+z))",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "w=-(exp(z)*sin(x+y)+exp(y)*cos(z+x))",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "x": -1
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "x": 1
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "y": -1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "y": -1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "y": -1
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "y": 1
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "z": -1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "z": -1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "z": -1
+      }
+    },
+    {
+      "equation": "u=(-(exp(x)*sin(y+z)+exp(z)*cos(x+y)))*exp(-t)",
+      "on": {
+        "z": 1
+      }
+    },
+    {
+      "equation": "v=(-(exp(y)*sin(z+x)+exp(x)*cos(y+z)))*exp(-t)",
+      "on": {
+        "z": 1
+      }
+    },
+    {
+      "equation": "w=(-(exp(z)*sin(x+y)+exp(y)*cos(z+x)))*exp(-t)",
+      "on": {
+        "z": 1
+      }
+    },
+    {
+      "equation": "p=-1.5*exp(-2*t)",
+      "on": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      1.0
+    ],
+    "x": [
+      -1,
+      1
+    ],
+    "y": [
+      -1,
+      1
+    ],
+    "z": [
+      -1,
+      1
+    ]
+  },
+  "equations": [
+    "D(u,t)+u*D(u,x)+v*D(u,y)+w*D(u,z)=-D(p,x)+1.0*(D(u,x,2)+D(u,y,2)+D(u,z,2))",
+    "D(v,t)+u*D(v,x)+v*D(v,y)+w*D(v,z)=-D(p,y)+1.0*(D(v,x,2)+D(v,y,2)+D(v,z,2))",
+    "D(w,t)+u*D(w,x)+v*D(w,y)+w*D(w,z)=-D(p,z)+1.0*(D(w,x,2)+D(w,y,2)+D(w,z,2))",
+    "D(u,x)+D(v,y)+D(w,z)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    9,
+    9,
+    9,
+    5
+  ],
+  "unknowns": [
+    "u",
+    "v",
+    "w",
+    "p"
+  ],
+  "variables": [
+    "x",
+    "y",
+    "z",
+    "t"
+  ]
+}

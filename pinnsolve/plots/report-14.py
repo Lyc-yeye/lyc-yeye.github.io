@@ -1,0 +1,36 @@
+import numpy as np
+from matplotlib import pyplot as plt
+import pinosolve as ps
+
+fig,ax=plt.subplots(figsize=(8,5))
+ax.spines[['top','right']].set_visible(False)
+ax.tick_params(colors='#415668',labelsize=10)
+
+fig.subplots_adjust(left=.11,right=.92,bottom=.13,top=.95)
+from matplotlib.colors import LinearSegmentedColormap
+def heat(x,y,z,label,u=None,v=None,ylabel='y'):
+    colors=['#142b62','#185595','#209eae','#91dfcb',
+            '#f8ecb6','#ffb367','#e55339','#851e40']
+    cmap=LinearSegmentedColormap.from_list('field',colors,N=512)
+    im=ax.pcolormesh(x,y,z,shading='gouraud',cmap=cmap,rasterized=True)
+    if u is not None:
+        ax.streamplot(x,y,u,v,density=1.15,color='#ffffffbb',
+                      linewidth=.86,arrowsize=.78)
+    if ylabel=='y':
+        ax.set_aspect('equal')
+    ax.set(xlabel='x',ylabel=ylabel)
+    fig.colorbar(im,ax=ax,pad=.035,aspect=32,label=label,shrink=.92)
+    ax.set_anchor('C')
+
+# Analytic reference
+x,y=np.meshgrid(np.linspace(-.5,1,161),np.linspace(-.5,1.5,181))
+b=20-np.sqrt(400+4*np.pi**2)
+u=1-np.exp(b*x)*np.cos(2*np.pi*y)
+v=b/(2*np.pi)*np.exp(b*x)*np.sin(2*np.pi*y)
+heat(x,y,u,'u',u,v)
+
+ps.save_figure(fig,'case-14.png',auto_report=True,
+    title='Kovasznay flow',
+    caption='Analytic reference / Streamwise velocity and streamlines at Re = 40.',
+    description='The transverse oscillation decays downstream with exponent 20−√(400+4π²). Pressure comparisons require a common gauge.')
+plt.close(fig)

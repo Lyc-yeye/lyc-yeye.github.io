@@ -1,0 +1,101 @@
+{
+  "conditions": [
+    {
+      "equation": "u=sin(x)*cos(y)",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "equation": "v=-cos(x)*sin(y)",
+      "on": {
+        "t": 0
+      }
+    },
+    {
+      "field": "u",
+      "order": 0,
+      "periodic": "x"
+    },
+    {
+      "field": "u",
+      "order": 1,
+      "periodic": "x"
+    },
+    {
+      "field": "v",
+      "order": 0,
+      "periodic": "x"
+    },
+    {
+      "field": "v",
+      "order": 1,
+      "periodic": "x"
+    },
+    {
+      "field": "p",
+      "order": 0,
+      "periodic": "x"
+    },
+    {
+      "field": "u",
+      "order": 0,
+      "periodic": "y"
+    },
+    {
+      "field": "u",
+      "order": 1,
+      "periodic": "y"
+    },
+    {
+      "field": "v",
+      "order": 0,
+      "periodic": "y"
+    },
+    {
+      "field": "v",
+      "order": 1,
+      "periodic": "y"
+    },
+    {
+      "field": "p",
+      "order": 0,
+      "periodic": "y"
+    }
+  ],
+  "domain": {
+    "t": [
+      0,
+      10
+    ],
+    "x": [
+      0,
+      6.283185307179586
+    ],
+    "y": [
+      0,
+      6.283185307179586
+    ]
+  },
+  "equations": [
+    "D(u,t)+u*D(u,x)+v*D(u,y)=-D(p,x)+0.002*(D(u,x,2)+D(u,y,2))",
+    "D(v,t)+u*D(v,x)+v*D(v,y)=-D(p,y)+0.002*(D(v,x,2)+D(v,y,2))",
+    "D(u,x)+D(v,y)=0"
+  ],
+  "parameters": {},
+  "query_grid": [
+    17,
+    17,
+    17
+  ],
+  "unknowns": [
+    "u",
+    "v",
+    "p"
+  ],
+  "variables": [
+    "x",
+    "y",
+    "t"
+  ]
+}

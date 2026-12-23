@@ -1,0 +1,3 @@
+Copyright 2026 PINOsolve. All rights reserved.
+You may install and use this software locally. No redistribution or sublicensing.
+Third-party components retain their respective licenses.

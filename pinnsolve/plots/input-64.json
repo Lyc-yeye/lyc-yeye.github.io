@@ -1,0 +1,70 @@
+{
+  "name": "stationary",
+  "variables": [
+    "r"
+  ],
+  "unknowns": [
+    "b",
+    "h",
+    "u"
+  ],
+  "parameters": {
+    "c": 0.2
+  },
+  "domain": {
+    "r": [
+      0,
+      48.0
+    ]
+  },
+  "equations": [
+    "2*r*D(b,r)=1-exp(2*b)+r**2*c**2*((exp(-2*h)+1)*exp(2*b)*u**2+D(u,r)**2)",
+    "2*r*D(h,r)=exp(2*b)-1+r**2*c**2*((exp(-2*h)-1)*exp(2*b)*u**2+D(u,r)**2)",
+    "r*D(u,r,2)+(1+exp(2*b)-r**2*exp(2*b)*c**2*u**2)*D(u,r)+r*exp(2*b)*(exp(-2*h)-1)*u=0"
+  ],
+  "conditions": [
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "b=0"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "D(b,r)=0"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "D(h,r)=0"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "u=1"
+    },
+    {
+      "on": {
+        "r": 0
+      },
+      "equation": "D(u,r)=0"
+    },
+    {
+      "on": {
+        "r": 48.0
+      },
+      "equation": "u=0"
+    }
+  ],
+  "query_grid": [
+    257
+  ],
+  "branch": {
+    "field": "u",
+    "nodes": 1
+  }
+}

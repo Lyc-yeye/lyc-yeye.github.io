@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaussian pulse in a heterogeneous medium · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery-en.html">Gallery</a><a class="" href="changes-en.html">Updates</a><a class="" href="install-en.html">Download</a><a href="en.html#join">Contact</a></nav><a class="lang" href="case-G02.html">中文</a></div></header>
+<main><article class="wrap">
+    <div class="crumb"><a href="gallery-en.html#geophysics">← Geophysics / Wave equation</a><span>G02　·　Preview</span></div>
+    <h1>Gaussian pulse in a heterogeneous medium</h1><p>Four Gaussian anomalies define the speed field. The star marks the initial pulse.</p>
+    <div class="split study"><figure><img src="plots/case-G02.png" alt="Four Gaussian anomalies define the speed field. The star marks the initial pulse."><figcaption>Medium and source location</figcaption></figure>
+    <div><h3>What to inspect</h3><p>A pulse starting at the origin changes shape as the propagation speed varies. Compare arrivals along x and z. Contours indicate equal speed.</p><a href="#python">Reproduce this plot ↓</a></div></div>
+    <section class="block"><h2>Model and boundaries</h2>
+    <pre class="equations">Domain   x, z ∈ [−10, 10], t ∈ [0, 10]
+Interior   u_tt = c(x,z)² (u_xx + u_zz)
+Initial field   u(x,z,0) = exp(−(x² + z²) / (2 × 0.3²))
+Initial velocity   u_t(x,z,0) = 0
+Boundary   convolutional perfectly matched layer (CPML)</pre>
+    <details><summary>All model parameters</summary><pre>{
+  &quot;domain&quot;: [
+    -10,
+    10
+  ],
+  &quot;T&quot;: 10,
+  &quot;pad&quot;: 0.2886002886002886,
+  &quot;center&quot;: [
+    0,
+    0
+  ],
+  &quot;sigma&quot;: 0.3,
+  &quot;speed&quot;: [
+    [
+      3,
+      3,
+      3,
+      -0.7
+    ],
+    [
+      -5,
+      -5,
+      4,
+      -0.6
+    ],
+    [
+      -2,
+      2,
+      2,
+      0.7
+    ],
+    [
+      3,
+      -4,
+      3,
+      0.6
+    ]
+  ],
+  &quot;bc&quot;: &quot;cpml&quot;,
+  &quot;reflection&quot;: 0.001,
+  &quot;alpha&quot;: 10.471975511965978,
+  &quot;frames&quot;: 10,
+  &quot;axis&quot;: 100
+}</pre></details></section>
+    <p><a href="en.html#solve">See solver and family examples →</a></p><section class="block" id="python"><h2>Plot the medium in 2D</h2>
+    <a href="install-en.html">Install PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> Generate report</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">Install PINOsolve for HTML reports. The PNG-only script uses NumPy and Matplotlib.</p>
+    <div class="terminal"><div><span>Python　 /　G02</span><button class="copy" type="button">Copy</button></div><pre><code class="snippet">import numpy as np
+from matplotlib import pyplot as plt
+
+q={&#x27;domain&#x27;: [-10, 10], &#x27;T&#x27;: 10, &#x27;pad&#x27;: 0.2886002886002886, &#x27;center&#x27;: [0, 0], &#x27;sigma&#x27;: 0.3, &#x27;speed&#x27;: [[3, 3, 3, -0.7], [-5, -5, 4, -0.6], [-2, 2, 2, 0.7], [3, -4, 3, 0.6]], &#x27;bc&#x27;: &#x27;cpml&#x27;, &#x27;reflection&#x27;: 0.001, &#x27;alpha&#x27;: 10.471975511965978, &#x27;frames&#x27;: 10, &#x27;axis&#x27;: 100}
+fig,ax=plt.subplots(figsize=(6,4.4),layout=&#x27;constrained&#x27;)
+s=np.linspace(*q[&#x27;domain&#x27;],241)
+x,z=np.meshgrid(s,s)
+c=1+sum(a*np.exp(-((x-x0)**2+(z-z0)**2)/(2*w**2))
+        for x0,z0,w,a in q[&#x27;speed&#x27;])
+im=ax.pcolormesh(x,z,c,cmap=&#x27;Blues&#x27;,shading=&#x27;auto&#x27;)
+ax.contour(x,z,c,levels=np.arange(.4,1.61,.2),colors=&#x27;#5485b3&#x27;,linewidths=.8)
+ax.scatter(*q[&#x27;center&#x27;],s=125,marker=&#x27;*&#x27;,color=&#x27;#ffb54c&#x27;,edgecolor=&#x27;#693009&#x27;,lw=.6)
+ax.set(xlabel=&#x27;x&#x27;,ylabel=&#x27;z&#x27;,aspect=&#x27;equal&#x27;)
+fig.colorbar(im,ax=ax,pad=.045,label=&#x27;Wave speed c(x, z)&#x27;)
+import pinosolve as ps
+ps.save_figure(fig,&#x27;case-G02.png&#x27;,title=&#x27;Gaussian pulse in a heterogeneous medium&#x27;,caption=&#x27;Four Gaussian anomalies define the speed field. The star marks the initial pulse.&#x27;,description=&#x27;A pulse starting at the origin changes shape as the propagation speed varies. Compare arrivals along x and z. Contours indicate equal speed.&#x27;,auto_report=True)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+q={&#x27;domain&#x27;: [-10, 10], &#x27;T&#x27;: 10, &#x27;pad&#x27;: 0.2886002886002886, &#x27;center&#x27;: [0, 0], &#x27;sigma&#x27;: 0.3, &#x27;speed&#x27;: [[3, 3, 3, -0.7], [-5, -5, 4, -0.6], [-2, 2, 2, 0.7], [3, -4, 3, 0.6]], &#x27;bc&#x27;: &#x27;cpml&#x27;, &#x27;reflection&#x27;: 0.001, &#x27;alpha&#x27;: 10.471975511965978, &#x27;frames&#x27;: 10, &#x27;axis&#x27;: 100}
+fig,ax=plt.subplots(figsize=(6,4.4),layout=&#x27;constrained&#x27;)
+s=np.linspace(*q[&#x27;domain&#x27;],241)
+x,z=np.meshgrid(s,s)
+c=1+sum(a*np.exp(-((x-x0)**2+(z-z0)**2)/(2*w**2))
+        for x0,z0,w,a in q[&#x27;speed&#x27;])
+im=ax.pcolormesh(x,z,c,cmap=&#x27;Blues&#x27;,shading=&#x27;auto&#x27;)
+ax.contour(x,z,c,levels=np.arange(.4,1.61,.2),colors=&#x27;#5485b3&#x27;,linewidths=.8)
+ax.scatter(*q[&#x27;center&#x27;],s=125,marker=&#x27;*&#x27;,color=&#x27;#ffb54c&#x27;,edgecolor=&#x27;#693009&#x27;,lw=.6)
+ax.set(xlabel=&#x27;x&#x27;,ylabel=&#x27;z&#x27;,aspect=&#x27;equal&#x27;)
+fig.colorbar(im,ax=ax,pad=.045,label=&#x27;Wave speed c(x, z)&#x27;)
+fig.savefig(&#x27;case-G02.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="G02" href="plots/report-G02.py" download>Download Python ↓</a>
+    <a href="plots/input-G02.json" download>Model JSON ↓</a><a href="plots/case-G02.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-G02.html">Script output ↗</a></div></section>
+    </article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="en.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>Research & collaboration</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">Homepage ↗</a></p></div></footer></body></html>

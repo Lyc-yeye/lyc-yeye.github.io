@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "equation": "phi=0",
+      "on": {
+        "z": 0
+      }
+    },
+    {
+      "equation": "phi=1",
+      "on": {
+        "z": 1
+      }
+    },
+    {
+      "equation": "D(phi,z)=0.75*Lam**2",
+      "on": {
+        "z": 1
+      }
+    }
+  ],
+  "domain": {
+    "z": [
+      0,
+      1
+    ]
+  },
+  "equations": [
+    "(1-z)*D(phi,z,2)-D(phi,z)+0.75*Lam**2*z**2*phi=0",
+    "D(Lam,z)=0"
+  ],
+  "name": "atlas_scalarization_fundamental",
+  "output_transform": {
+    "Lam": "exp(Lam)"
+  },
+  "parameters": {},
+  "query_grid": [
+    257
+  ],
+  "unknowns": [
+    "phi",
+    "Lam"
+  ],
+  "variables": [
+    "z"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "unknowns": [
+    "u"
+  ],
+  "domain": {
+    "x": [
+      0,
+      1
+    ],
+    "t": [
+      0,
+      1
+    ]
+  },
+  "parameters": {
+    "k": 0.15
+  },
+  "closure": {
+    "diff": "k*D(u,x,2)"
+  },
+  "pde": "D(u,t)=diff",
+  "ic": [
+    {
+      "on": {
+        "t": 0
+      },
+      "equation": "u=sin(pi*x)"
+    }
+  ],
+  "bc": [
+    {
+      "on": {
+        "x": 0
+      },
+      "equation": "u=0"
+    },
+    {
+      "on": {
+        "x": 1
+      },
+      "equation": "u=0"
+    }
+  ]
+}
