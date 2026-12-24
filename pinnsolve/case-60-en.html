@@ -4,7 +4,7 @@
 <main><article class="wrap"><div class="crumb"><a href="gallery-en.html#holo">← Theoretical physics / Holography</a><span>№ 60　·　Single-case record</span></div>
     <h1>Holographic conductivity · q = 2</h1><p>Complex conductivity at seven prescribed frequencies on a log axis.</p><div class="split study">
     <figure><img src="plots/case-60.png" alt="Complex conductivity at seven prescribed frequencies on a log axis."><figcaption>Single-case record　/　Recorded single-case output, limited to the stated inputs and samples.</figcaption></figure>
-    <div><small>HOW TO READ</small><h3>What to inspect</h3><p>The response depends on a stationary background. The imaginary part grows at low frequencies. Only sampled points are shown.</p>
+    <div><small>HOW TO READ</small><h3>What to inspect</h3><p>The imaginary part grows at low frequencies. Lines connect the seven sampled values of each component.</p>
     <b>Domain</b><p>z ∈ [0, 1]</p><b>Unknowns</b><p>a</p>
     <a href="#python">Reproduce this figure ↓</a></div></div>
     <section class="block"><small>01　/　MODEL</small><h2>Equations and conditions</h2>
@@ -140,76 +140,58 @@ z = 1    |    (Fp+2*i*omega)*D(a,z)=V*a</pre>
     <span id="format" aria-live="polite">PNG + HTML</span></div>
     <p class="help">Install PINOsolve for HTML reports. The PNG-only script uses NumPy and Matplotlib.</p>
     <div class="terminal"><div><span>Python　 /　60</span><button class="copy" type="button">Copy</button></div><pre><code class="snippet">import numpy as np
-from matplotlib import pyplot as plt
 import pinosolve as ps
+from matplotlib import pyplot as plt
 
-fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
-ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
-ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
-
-ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
 ax.set_axisbelow(True)
-ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
-def line(x,ys,axis,field):
-    if isinstance(field,str):
-        ax.plot(x,ys,lw=2.6)
-        ax.set_ylabel(field)
-    else:
-        for y,name in zip(ys,field):
-            ax.plot(x,y,label=name,lw=2.4)
-        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
-                  bbox_to_anchor=(.5,1))
-    ax.set_xlabel(axis)
-    ax.margins(x=.025,y=.12)
 
-# Registered single-case output
 omega=np.array([0.03, 0.1, 0.5, 1.0, 2.0, 5.0, 12.0])
 sigma=np.array([[0.04515283101353895, 36.4773812104143], [0.04567161646495865, 10.907545607580388], [0.06052473771571931, 1.9900488948601696], [0.12258067671377271, 0.6788272661152109], [0.5624108574856868, -0.21911580031040614], [1.0195371945832599, -0.010687708844861971], [1.0003748365392335, 9.412212431480839e-07]])
-for a,n in zip(sigma.T,[&#x27;Re sigma&#x27;,&#x27;Im sigma&#x27;]):
-    ax.scatter(omega,a,label=n,s=50)
-ax.set_xscale(&#x27;log&#x27;)
-ax.set_xlabel(&#x27;omega&#x27;)
-ax.set_ylabel(&#x27;Conductivity&#x27;)
-ax.legend(frameon=False)
 
-ps.save_figure(fig,&#x27;case-60.png&#x27;,auto_report=True,
+for y, label, color in zip(sigma.T, [r&#x27;Re $\sigma$&#x27;, r&#x27;Im $\sigma$&#x27;],
+                            [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;]):
+    ax.plot(omega, y, color=color, linewidth=2.6, marker=&#x27;o&#x27;,
+            markersize=8, markeredgecolor=&#x27;white&#x27;, markeredgewidth=1.1,
+            solid_capstyle=&#x27;round&#x27;, label=label)
+ax.set_xscale(&#x27;log&#x27;)
+ax.set_xlabel(r&#x27;Frequency $\omega$&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;Conductivity&#x27;, fontsize=12)
+ax.margins(x=.045, y=.07)
+ax.legend(frameon=False, fontsize=12, loc=&#x27;upper right&#x27;)
+
+ps.save_figure(fig, &#x27;case-60.png&#x27;, auto_report=True,
     title=&#x27;Holographic conductivity · q = 2&#x27;,
     caption=&#x27;Registered single-case output / Complex conductivity at seven prescribed frequencies on a log axis.&#x27;,
-    description=&#x27;The response depends on a stationary background. The imaginary part grows at low frequencies. Only sampled points are shown.&#x27;)
+    description=&#x27;The imaginary part grows at low frequencies. Lines connect the seven sampled values of each component.&#x27;)
 plt.close(fig)
 </code><code class="snippet" hidden>import numpy as np
 from matplotlib import pyplot as plt
 
-fig,ax=plt.subplots(figsize=(8,5),layout=&#x27;constrained&#x27;)
-ax.spines[[&#x27;top&#x27;,&#x27;right&#x27;]].set_visible(False)
-ax.tick_params(colors=&#x27;#415668&#x27;,labelsize=10)
-
-ax.grid(color=&#x27;#e0e8eb&#x27;,linewidth=.8)
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
 ax.set_axisbelow(True)
-ax.set_prop_cycle(color=[&#x27;#096c78&#x27;,&#x27;#ec633b&#x27;,&#x27;#4458b5&#x27;])
-def line(x,ys,axis,field):
-    if isinstance(field,str):
-        ax.plot(x,ys,lw=2.6)
-        ax.set_ylabel(field)
-    else:
-        for y,name in zip(ys,field):
-            ax.plot(x,y,label=name,lw=2.4)
-        ax.legend(frameon=False,ncol=len(field),loc=&#x27;lower center&#x27;,
-                  bbox_to_anchor=(.5,1))
-    ax.set_xlabel(axis)
-    ax.margins(x=.025,y=.12)
 
-# Registered single-case output
 omega=np.array([0.03, 0.1, 0.5, 1.0, 2.0, 5.0, 12.0])
 sigma=np.array([[0.04515283101353895, 36.4773812104143], [0.04567161646495865, 10.907545607580388], [0.06052473771571931, 1.9900488948601696], [0.12258067671377271, 0.6788272661152109], [0.5624108574856868, -0.21911580031040614], [1.0195371945832599, -0.010687708844861971], [1.0003748365392335, 9.412212431480839e-07]])
-for a,n in zip(sigma.T,[&#x27;Re sigma&#x27;,&#x27;Im sigma&#x27;]):
-    ax.scatter(omega,a,label=n,s=50)
-ax.set_xscale(&#x27;log&#x27;)
-ax.set_xlabel(&#x27;omega&#x27;)
-ax.set_ylabel(&#x27;Conductivity&#x27;)
-ax.legend(frameon=False)
 
-fig.savefig(&#x27;case-60.png&#x27;,dpi=154,facecolor=&#x27;white&#x27;)
+for y, label, color in zip(sigma.T, [r&#x27;Re $\sigma$&#x27;, r&#x27;Im $\sigma$&#x27;],
+                            [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;]):
+    ax.plot(omega, y, color=color, linewidth=2.6, marker=&#x27;o&#x27;,
+            markersize=8, markeredgecolor=&#x27;white&#x27;, markeredgewidth=1.1,
+            solid_capstyle=&#x27;round&#x27;, label=label)
+ax.set_xscale(&#x27;log&#x27;)
+ax.set_xlabel(r&#x27;Frequency $\omega$&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;Conductivity&#x27;, fontsize=12)
+ax.margins(x=.045, y=.07)
+ax.legend(frameon=False, fontsize=12, loc=&#x27;upper right&#x27;)
+
+fig.savefig(&#x27;case-60.png&#x27;, dpi=154, facecolor=&#x27;white&#x27;)
 plt.close(fig)
 </code></pre></div>
     <div class="actions"><a id="script" class="btn" data-tag="60" href="plots/report-60.py" download>Download Python ↓</a>

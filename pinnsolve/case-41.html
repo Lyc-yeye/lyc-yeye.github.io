@@ -1,0 +1,245 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高压比激波管 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-41-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#1">← 流体力学 / 一维</a><span>№ 41　·　单题网络输出</span></div>
+    <h1>高压比激波管</h1><p>t = 0.29 时的密度、速度和压力，γ = 1.4。</p><div class="split study">
+    <figure><img src="plots/case-41.png" alt="t = 0.29 时的密度、速度和压力，γ = 1.4。"><figcaption>单题网络输出　/　初始间断 x = 0.15</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>初始左右压力比为 1000∶1。左侧压力在稀疏扇内迅速降低，右侧激波前后的速度有明显跳变。</p>
+    <b>定义域</b><p>x ∈ [-2, 2]　·　t ∈ [0.17, 0.29]</p><b>未知量</b><p>pressure　·　dens　·　u</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">D(dens,t)+D(dens*u,x)=0
+D(dens*u,t)+D(dens*u**2+pressure,x)=0
+D(pressure/(k-1)+dens*u**2/2,t)+D(u*(k*pressure/(k-1)+dens*u**2/2),x)=0</pre><h3>初值、边界与约束</h3><pre class="equations">t = 0.17    |    dens=1.2+(0.85-1.2)*step(x-(0.15))
+x = -2    |    D(dens,x)=0
+x = 2    |    D(dens,x)=0
+t = 0.17    |    u=0.1+(-0.12-0.1)*step(x-(0.15))
+x = -2    |    D(u,x)=0
+x = 2    |    D(u,x)=0
+t = 0.17    |    pressure=12+(0.012-12)*step(x-(0.15))
+x = -2    |    D(pressure,x)=0
+x = 2    |    D(pressure,x)=0</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;variables&quot;: [
+    &quot;t&quot;,
+    &quot;x&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;pressure&quot;,
+    &quot;dens&quot;,
+    &quot;u&quot;
+  ],
+  &quot;domain&quot;: {
+    &quot;x&quot;: [
+      -2,
+      2
+    ],
+    &quot;t&quot;: [
+      0.17,
+      0.29
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;k&quot;: 1.4
+  },
+  &quot;equations&quot;: [
+    &quot;D(dens,t)+D(dens*u,x)=0&quot;,
+    &quot;D(dens*u,t)+D(dens*u**2+pressure,x)=0&quot;,
+    &quot;D(pressure/(k-1)+dens*u**2/2,t)+D(u*(k*pressure/(k-1)+dens*u**2/2),x)=0&quot;
+  ],
+  &quot;conditions&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;t&quot;: 0.17
+      },
+      &quot;equation&quot;: &quot;dens=1.2+(0.85-1.2)*step(x-(0.15))&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: -2
+      },
+      &quot;equation&quot;: &quot;D(dens,x)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: 2
+      },
+      &quot;equation&quot;: &quot;D(dens,x)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;t&quot;: 0.17
+      },
+      &quot;equation&quot;: &quot;u=0.1+(-0.12-0.1)*step(x-(0.15))&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: -2
+      },
+      &quot;equation&quot;: &quot;D(u,x)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: 2
+      },
+      &quot;equation&quot;: &quot;D(u,x)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;t&quot;: 0.17
+      },
+      &quot;equation&quot;: &quot;pressure=12+(0.012-12)*step(x-(0.15))&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: -2
+      },
+      &quot;equation&quot;: &quot;D(pressure,x)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;x&quot;: 2
+      },
+      &quot;equation&quot;: &quot;D(pressure,x)=0&quot;
+    }
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　41</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+import pinosolve as ps
+from matplotlib import pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
+ax.set_axisbelow(True)
+
+# Frozen PINN profile at t = 0.29. Columns: position, density, velocity, pressure.
+samples = np.array([
+    [-2.0, 1.2, 0.1, 12.0],
+    [-0.28699929, 1.2, 0.1, 12.0],
+    [-0.28699849, 1.19999911, 0.10000277, 11.99998754],
+    [-0.27774539, 1.17954758, 0.16421029, 11.71464558],
+    [-0.2684919, 1.15935927, 0.2284709, 11.43491352],
+    [-0.2592384, 1.13944109, 0.29275497, 11.16082648],
+    [-0.24998491, 1.11979576, 0.35704532, 10.89236273],
+    [-0.24073141, 1.10042361, 0.42133186, 10.62946857],
+    [-0.23147792, 1.08132328, 0.48560954, 10.37206819],
+    [-0.22222442, 1.0624923, 0.54987677, 10.1200715],
+    [-0.21297092, 1.04392752, 0.61413415, 9.87338016],
+    [-0.20371743, 1.02562543, 0.6783836, 9.63189198],
+    [-0.19446393, 1.0075824, 0.74262762, 9.3955042],
+    [-0.18521044, 0.98979482, 0.80686891, 9.16411559],
+    [-0.17595694, 0.97225922, 0.87110999, 8.93762781],
+    [-0.16670345, 0.95497233, 0.93535305, 8.71594615],
+    [-0.15744995, 0.93793106, 0.99959984, 8.4989797],
+    [-0.14819646, 0.92113252, 1.06385159, 8.28664134],
+    [-0.13894296, 0.90457404, 1.12810904, 8.07884739],
+    [-0.12968947, 0.88825306, 1.19237243, 7.87551725],
+    [-0.12043597, 0.8721672, 1.25664148, 7.67657296],
+    [-0.11118248, 0.85631418, 1.32091545, 7.48193883],
+    [-0.10192898, 0.84069179, 1.38519312, 7.29154104],
+    [-0.09267549, 0.82529793, 1.44947285, 7.10530742],
+    [-0.08342199, 0.81013052, 1.51375258, 6.92316713],
+    [-0.0741685, 0.79518754, 1.57802999, 6.74505048],
+    [-0.064915, 0.78046696, 1.64230263, 6.5708886],
+    [-0.05566151, 0.76596674, 1.70656814, 6.40061304],
+    [-0.04640801, 0.75168472, 1.77082469, 6.23415501],
+    [-0.03715452, 0.73761856, 1.83507153, 6.07144442],
+    [-0.02790102, 0.72376554, 1.89930976, 5.91240819],
+    [-0.01864753, 0.71012242, 1.96354337, 5.75696799],
+    [-0.00939403, 0.69668512, 2.02778069, 5.60503707],
+    [-0.00014053, 0.68344833, 2.09203611, 5.45651584],
+    [0.00911256, 0.67040562, 2.15632961, 5.31129246],
+    [0.00911336, 0.67040506, 2.15633239, 5.31128625],
+    [0.40875949, 0.67040506, 2.15633239, 5.31128625],
+    [0.40876029, 5.03368345, 2.15633239, 5.31128625],
+    [0.46425745, 5.03368345, 2.15633239, 5.31128625],
+    [0.46425825, 0.85, -0.12, 0.012],
+    [2.0, 0.85, -0.12, 0.012]
+])
+for y, name, color in zip(samples[:, 1:].T, [&#x27;Density&#x27;, &#x27;Velocity&#x27;, &#x27;Pressure&#x27;],
+                          [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;, &#x27;#4458b5&#x27;]):
+    ax.plot(samples[:, 0], y, lw=2.5, color=color, label=name)
+ax.set_xlabel(&#x27;x&#x27;, fontsize=12)
+ax.margins(x=.025, y=.1)
+ax.legend(frameon=False, ncol=3, loc=&#x27;lower center&#x27;, bbox_to_anchor=(.5, 1))
+
+ps.save_figure(fig, &#x27;case-41.png&#x27;, auto_report=True,
+    title=&#x27;High pressure ratio shock tube&#x27;,
+    caption=&#x27;Single-case PINN / Density, velocity and pressure at t = 0.29, γ = 1.4.&#x27;,
+    description=&#x27;The initial pressure ratio is 1000 to 1. Pressure drops across the left fan and velocity jumps at the right shock.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
+ax.set_axisbelow(True)
+
+# Frozen PINN profile at t = 0.29. Columns: position, density, velocity, pressure.
+samples = np.array([
+    [-2.0, 1.2, 0.1, 12.0],
+    [-0.28699929, 1.2, 0.1, 12.0],
+    [-0.28699849, 1.19999911, 0.10000277, 11.99998754],
+    [-0.27774539, 1.17954758, 0.16421029, 11.71464558],
+    [-0.2684919, 1.15935927, 0.2284709, 11.43491352],
+    [-0.2592384, 1.13944109, 0.29275497, 11.16082648],
+    [-0.24998491, 1.11979576, 0.35704532, 10.89236273],
+    [-0.24073141, 1.10042361, 0.42133186, 10.62946857],
+    [-0.23147792, 1.08132328, 0.48560954, 10.37206819],
+    [-0.22222442, 1.0624923, 0.54987677, 10.1200715],
+    [-0.21297092, 1.04392752, 0.61413415, 9.87338016],
+    [-0.20371743, 1.02562543, 0.6783836, 9.63189198],
+    [-0.19446393, 1.0075824, 0.74262762, 9.3955042],
+    [-0.18521044, 0.98979482, 0.80686891, 9.16411559],
+    [-0.17595694, 0.97225922, 0.87110999, 8.93762781],
+    [-0.16670345, 0.95497233, 0.93535305, 8.71594615],
+    [-0.15744995, 0.93793106, 0.99959984, 8.4989797],
+    [-0.14819646, 0.92113252, 1.06385159, 8.28664134],
+    [-0.13894296, 0.90457404, 1.12810904, 8.07884739],
+    [-0.12968947, 0.88825306, 1.19237243, 7.87551725],
+    [-0.12043597, 0.8721672, 1.25664148, 7.67657296],
+    [-0.11118248, 0.85631418, 1.32091545, 7.48193883],
+    [-0.10192898, 0.84069179, 1.38519312, 7.29154104],
+    [-0.09267549, 0.82529793, 1.44947285, 7.10530742],
+    [-0.08342199, 0.81013052, 1.51375258, 6.92316713],
+    [-0.0741685, 0.79518754, 1.57802999, 6.74505048],
+    [-0.064915, 0.78046696, 1.64230263, 6.5708886],
+    [-0.05566151, 0.76596674, 1.70656814, 6.40061304],
+    [-0.04640801, 0.75168472, 1.77082469, 6.23415501],
+    [-0.03715452, 0.73761856, 1.83507153, 6.07144442],
+    [-0.02790102, 0.72376554, 1.89930976, 5.91240819],
+    [-0.01864753, 0.71012242, 1.96354337, 5.75696799],
+    [-0.00939403, 0.69668512, 2.02778069, 5.60503707],
+    [-0.00014053, 0.68344833, 2.09203611, 5.45651584],
+    [0.00911256, 0.67040562, 2.15632961, 5.31129246],
+    [0.00911336, 0.67040506, 2.15633239, 5.31128625],
+    [0.40875949, 0.67040506, 2.15633239, 5.31128625],
+    [0.40876029, 5.03368345, 2.15633239, 5.31128625],
+    [0.46425745, 5.03368345, 2.15633239, 5.31128625],
+    [0.46425825, 0.85, -0.12, 0.012],
+    [2.0, 0.85, -0.12, 0.012]
+])
+for y, name, color in zip(samples[:, 1:].T, [&#x27;Density&#x27;, &#x27;Velocity&#x27;, &#x27;Pressure&#x27;],
+                          [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;, &#x27;#4458b5&#x27;]):
+    ax.plot(samples[:, 0], y, lw=2.5, color=color, label=name)
+ax.set_xlabel(&#x27;x&#x27;, fontsize=12)
+ax.margins(x=.025, y=.1)
+ax.legend(frameon=False, ncol=3, loc=&#x27;lower center&#x27;, bbox_to_anchor=(.5, 1))
+
+fig.savefig(&#x27;case-41.png&#x27;, dpi=154, facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="41" href="plots/report-41.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-41.json" download>方程 JSON ↓</a><a href="plots/case-41.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-41.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

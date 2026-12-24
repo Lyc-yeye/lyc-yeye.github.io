@@ -1,0 +1,89 @@
+{
+  "variables": [
+    "tau",
+    "position"
+  ],
+  "unknowns": [
+    "press",
+    "mass",
+    "flow"
+  ],
+  "domain": {
+    "tau": [
+      0.3,
+      0.5
+    ],
+    "position": [
+      -0.75,
+      0.75
+    ]
+  },
+  "parameters": {
+    "adiabatic_ratio": 1.5
+  },
+  "equations": [
+    "D(mass,tau)+D(mass*flow,position)=0",
+    "D(mass*flow,tau)+D(mass*flow**2+press,position)=0",
+    "D(press/(adiabatic_ratio-1)+mass*flow**2/2,tau)+D(flow*(adiabatic_ratio*press/(adiabatic_ratio-1)+mass*flow**2/2),position)=0"
+  ],
+  "conditions": [
+    {
+      "on": {
+        "tau": 0.3
+      },
+      "equation": "mass=1.2-1.02*step(position)"
+    },
+    {
+      "on": {
+        "tau": 0.3
+      },
+      "equation": "flow=0.15-0.20*step(position)"
+    },
+    {
+      "on": {
+        "tau": 0.3
+      },
+      "equation": "press=0.9-0.74*step(position)"
+    },
+    {
+      "on": {
+        "position": -0.75
+      },
+      "equation": "D(mass,position)=0"
+    },
+    {
+      "on": {
+        "position": -0.75
+      },
+      "equation": "D(flow,position)=0"
+    },
+    {
+      "on": {
+        "position": -0.75
+      },
+      "equation": "D(press,position)=0"
+    },
+    {
+      "on": {
+        "position": 0.75
+      },
+      "equation": "D(mass,position)=0"
+    },
+    {
+      "on": {
+        "position": 0.75
+      },
+      "equation": "D(flow,position)=0"
+    },
+    {
+      "on": {
+        "position": 0.75
+      },
+      "equation": "D(press,position)=0"
+    }
+  ],
+  "query_grid": [
+    21,
+    401
+  ]
+}

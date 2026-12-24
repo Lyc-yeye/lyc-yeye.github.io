@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时间轴在前的混合波 · PINOsolve</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a>
+<nav><a class="on" href="gallery.html">算例馆</a><a class="" href="changes.html">更新日志</a><a class="" href="install.html">下载与安装</a><a href="index.html#join">合作</a></nav><a class="lang" href="case-36-en.html">EN</a></div></header>
+<main><article class="wrap"><div class="crumb"><a href="gallery.html#1">← 流体力学 / 一维</a><span>№ 36　·　单题网络输出</span></div>
+    <h1>时间轴在前的混合波</h1><p>tau = 0.5 时的密度、速度和压力，γ = 1.5。</p><div class="split study">
+    <figure><img src="plots/case-36.png" alt="tau = 0.5 时的密度、速度和压力，γ = 1.5。"><figcaption>单题网络输出　/　初始间断 position = 0</figcaption></figure>
+    <div><small>读图要点</small><h3>关注什么</h3><p>左侧为稀疏扇，右侧为激波。输入按时间、位置排列，输出依次为密度、速度和压力。</p>
+    <b>定义域</b><p>tau ∈ [0.3, 0.5]　·　position ∈ [-0.75, 0.75]</p><b>未知量</b><p>mass　·　flow　·　press</p>
+    <a href="#python">复现这张图 ↓</a></div></div>
+    <section class="block"><small>01　/　MODEL</small><h2>方程与条件</h2>
+    <pre class="equations">D(mass,tau)+D(mass*flow,position)=0
+D(mass*flow,tau)+D(mass*flow**2+press,position)=0
+D(press/(gamma-1)+mass*flow**2/2,tau)+D(flow*(gamma*press/(gamma-1)+mass*flow**2/2),position)=0</pre><h3>初值、边界与约束</h3><pre class="equations">tau = 0.3    |    mass=1.2-1.02*step(position)
+tau = 0.3    |    flow=0.15-0.20*step(position)
+tau = 0.3    |    press=0.9-0.74*step(position)
+position = -0.75    |    D(mass,position)=0
+position = -0.75    |    D(flow,position)=0
+position = -0.75    |    D(press,position)=0
+position = 0.75    |    D(mass,position)=0
+position = 0.75    |    D(flow,position)=0
+position = 0.75    |    D(press,position)=0</pre>
+    <details><summary>展开完整题面、参数与闭合关系</summary><pre>{
+  &quot;variables&quot;: [
+    &quot;tau&quot;,
+    &quot;position&quot;
+  ],
+  &quot;unknowns&quot;: [
+    &quot;mass&quot;,
+    &quot;flow&quot;,
+    &quot;press&quot;
+  ],
+  &quot;domain&quot;: {
+    &quot;tau&quot;: [
+      0.3,
+      0.5
+    ],
+    &quot;position&quot;: [
+      -0.75,
+      0.75
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;gamma&quot;: 1.5
+  },
+  &quot;equations&quot;: [
+    &quot;D(mass,tau)+D(mass*flow,position)=0&quot;,
+    &quot;D(mass*flow,tau)+D(mass*flow**2+press,position)=0&quot;,
+    &quot;D(press/(gamma-1)+mass*flow**2/2,tau)+D(flow*(gamma*press/(gamma-1)+mass*flow**2/2),position)=0&quot;
+  ],
+  &quot;conditions&quot;: [
+    {
+      &quot;on&quot;: {
+        &quot;tau&quot;: 0.3
+      },
+      &quot;equation&quot;: &quot;mass=1.2-1.02*step(position)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;tau&quot;: 0.3
+      },
+      &quot;equation&quot;: &quot;flow=0.15-0.20*step(position)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;tau&quot;: 0.3
+      },
+      &quot;equation&quot;: &quot;press=0.9-0.74*step(position)&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: -0.75
+      },
+      &quot;equation&quot;: &quot;D(mass,position)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: -0.75
+      },
+      &quot;equation&quot;: &quot;D(flow,position)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: -0.75
+      },
+      &quot;equation&quot;: &quot;D(press,position)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: 0.75
+      },
+      &quot;equation&quot;: &quot;D(mass,position)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: 0.75
+      },
+      &quot;equation&quot;: &quot;D(flow,position)=0&quot;
+    },
+    {
+      &quot;on&quot;: {
+        &quot;position&quot;: 0.75
+      },
+      &quot;equation&quot;: &quot;D(press,position)=0&quot;
+    }
+  ],
+  &quot;query_grid&quot;: [
+    21,
+    401
+  ]
+}</pre></details>
+    </section>
+    <p><a href="index.html#solve">查看真实求解与解族示例 →</a></p><section class="block" id="python"><small>02　/　PYTHON</small><h2>复现二维图</h2>
+    <a href="install.html">安装新版 PINOsolve ↗</a><div class="settings"><label><input type="checkbox" id="auto" checked> 自动生成报告</label>
+    <span id="format" aria-live="polite">PNG + HTML</span></div>
+    <p class="help">勾选后需要安装新版 PINOsolve。关闭后只依赖 NumPy 与 Matplotlib。</p>
+    <div class="terminal"><div><span>Python　 /　36</span><button class="copy" type="button">复制代码</button></div><pre><code class="snippet">import numpy as np
+import pinosolve as ps
+from matplotlib import pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
+ax.set_axisbelow(True)
+
+# Frozen PINN profile at tau = 0.5. Columns: position, density, velocity, pressure.
+samples = np.array([
+    [-0.75, 1.2, 0.15, 0.9],
+    [-0.18213218, 1.2, 0.15, 0.9],
+    [-0.18213188, 1.19999932, 0.1500006, 0.89999924],
+    [-0.1778372, 1.18070023, 0.16716234, 0.87837545],
+    [-0.17354237, 1.16161469, 0.18434267, 0.85716401],
+    [-0.16924753, 1.14275271, 0.20153098, 0.83637147],
+    [-0.1649527, 1.12411945, 0.21872097, 0.81599875],
+    [-0.16065786, 1.10571697, 0.23590908, 0.79604334],
+    [-0.15636303, 1.08754518, 0.25309365, 0.77650036],
+    [-0.1520682, 1.06960258, 0.27027427, 0.75736338],
+    [-0.14777336, 1.05188673, 0.28745134, 0.73862509],
+    [-0.14347853, 1.03439476, 0.30462567, 0.72027777],
+    [-0.13918369, 1.0171236, 0.3217983, 0.70231362],
+    [-0.13488886, 1.00007021, 0.33897027, 0.68472499],
+    [-0.13059402, 0.98323171, 0.35614253, 0.66750451],
+    [-0.12629919, 0.96660546, 0.37331589, 0.65064518],
+    [-0.12200436, 0.95018907, 0.39049099, 0.63414034],
+    [-0.11770952, 0.93398044, 0.40766824, 0.61798371],
+    [-0.11341469, 0.91797771, 0.42484788, 0.60216935],
+    [-0.10911985, 0.90217926, 0.44202993, 0.58669157],
+    [-0.10482502, 0.88658367, 0.4592142, 0.57154494],
+    [-0.10053019, 0.87118969, 0.47640029, 0.55672423],
+    [-0.09623535, 0.85599622, 0.49358761, 0.54222438],
+    [-0.09194052, 0.84100227, 0.51077537, 0.52804045],
+    [-0.08764568, 0.82620689, 0.52796258, 0.51416763],
+    [-0.08335085, 0.81160918, 0.54514817, 0.50060115],
+    [-0.07905601, 0.79720819, 0.56233098, 0.48733631],
+    [-0.07476118, 0.78300281, 0.57950999, 0.47436833],
+    [-0.07046635, 0.76899166, 0.59668447, 0.46169228],
+    [-0.06617151, 0.75517287, 0.61385431, 0.44930291],
+    [-0.06187668, 0.74154382, 0.63102042, 0.43719441],
+    [-0.05758184, 0.72810079, 0.64818532, 0.42536003],
+    [-0.05328701, 0.71483843, 0.66535387, 0.41379168],
+    [-0.04899218, 0.70174919, 0.68253418, 0.40247923],
+    [-0.04469749, 0.68882296, 0.69973821, 0.39141016],
+    [-0.04469719, 0.68882251, 0.69973881, 0.39140978],
+    [0.13994761, 0.68882251, 0.69973881, 0.39140978],
+    [0.13994791, 0.3198469, 0.69973881, 0.39140978],
+    [0.33294858, 0.3198469, 0.69973881, 0.39140978],
+    [0.33294888, 0.18, -0.05, 0.16],
+    [0.75, 0.18, -0.05, 0.16]
+])
+for y, name, color in zip(samples[:, 1:].T, [&#x27;Density&#x27;, &#x27;Velocity&#x27;, &#x27;Pressure&#x27;],
+                          [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;, &#x27;#4458b5&#x27;]):
+    ax.plot(samples[:, 0], y, lw=2.5, color=color, label=name)
+ax.set_xlabel(&#x27;position&#x27;, fontsize=12)
+ax.margins(x=.025, y=.1)
+ax.legend(frameon=False, ncol=3, loc=&#x27;lower center&#x27;, bbox_to_anchor=(.5, 1))
+
+ps.save_figure(fig, &#x27;case-36.png&#x27;, auto_report=True,
+    title=&#x27;Mixed waves with time first&#x27;,
+    caption=&#x27;Single-case PINN / Density, velocity and pressure at tau = 0.5, γ = 1.5.&#x27;,
+    description=&#x27;A rarefaction fan forms on the left and a shock on the right. Time comes first in the input. The output lists density, velocity and pressure.&#x27;)
+plt.close(fig)
+</code><code class="snippet" hidden>import numpy as np
+from matplotlib import pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 5), layout=&#x27;constrained&#x27;)
+ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+ax.tick_params(colors=&#x27;#415668&#x27;, labelsize=11)
+ax.grid(color=&#x27;#e0e8eb&#x27;, linewidth=.8)
+ax.set_axisbelow(True)
+
+# Frozen PINN profile at tau = 0.5. Columns: position, density, velocity, pressure.
+samples = np.array([
+    [-0.75, 1.2, 0.15, 0.9],
+    [-0.18213218, 1.2, 0.15, 0.9],
+    [-0.18213188, 1.19999932, 0.1500006, 0.89999924],
+    [-0.1778372, 1.18070023, 0.16716234, 0.87837545],
+    [-0.17354237, 1.16161469, 0.18434267, 0.85716401],
+    [-0.16924753, 1.14275271, 0.20153098, 0.83637147],
+    [-0.1649527, 1.12411945, 0.21872097, 0.81599875],
+    [-0.16065786, 1.10571697, 0.23590908, 0.79604334],
+    [-0.15636303, 1.08754518, 0.25309365, 0.77650036],
+    [-0.1520682, 1.06960258, 0.27027427, 0.75736338],
+    [-0.14777336, 1.05188673, 0.28745134, 0.73862509],
+    [-0.14347853, 1.03439476, 0.30462567, 0.72027777],
+    [-0.13918369, 1.0171236, 0.3217983, 0.70231362],
+    [-0.13488886, 1.00007021, 0.33897027, 0.68472499],
+    [-0.13059402, 0.98323171, 0.35614253, 0.66750451],
+    [-0.12629919, 0.96660546, 0.37331589, 0.65064518],
+    [-0.12200436, 0.95018907, 0.39049099, 0.63414034],
+    [-0.11770952, 0.93398044, 0.40766824, 0.61798371],
+    [-0.11341469, 0.91797771, 0.42484788, 0.60216935],
+    [-0.10911985, 0.90217926, 0.44202993, 0.58669157],
+    [-0.10482502, 0.88658367, 0.4592142, 0.57154494],
+    [-0.10053019, 0.87118969, 0.47640029, 0.55672423],
+    [-0.09623535, 0.85599622, 0.49358761, 0.54222438],
+    [-0.09194052, 0.84100227, 0.51077537, 0.52804045],
+    [-0.08764568, 0.82620689, 0.52796258, 0.51416763],
+    [-0.08335085, 0.81160918, 0.54514817, 0.50060115],
+    [-0.07905601, 0.79720819, 0.56233098, 0.48733631],
+    [-0.07476118, 0.78300281, 0.57950999, 0.47436833],
+    [-0.07046635, 0.76899166, 0.59668447, 0.46169228],
+    [-0.06617151, 0.75517287, 0.61385431, 0.44930291],
+    [-0.06187668, 0.74154382, 0.63102042, 0.43719441],
+    [-0.05758184, 0.72810079, 0.64818532, 0.42536003],
+    [-0.05328701, 0.71483843, 0.66535387, 0.41379168],
+    [-0.04899218, 0.70174919, 0.68253418, 0.40247923],
+    [-0.04469749, 0.68882296, 0.69973821, 0.39141016],
+    [-0.04469719, 0.68882251, 0.69973881, 0.39140978],
+    [0.13994761, 0.68882251, 0.69973881, 0.39140978],
+    [0.13994791, 0.3198469, 0.69973881, 0.39140978],
+    [0.33294858, 0.3198469, 0.69973881, 0.39140978],
+    [0.33294888, 0.18, -0.05, 0.16],
+    [0.75, 0.18, -0.05, 0.16]
+])
+for y, name, color in zip(samples[:, 1:].T, [&#x27;Density&#x27;, &#x27;Velocity&#x27;, &#x27;Pressure&#x27;],
+                          [&#x27;#096c78&#x27;, &#x27;#ec633b&#x27;, &#x27;#4458b5&#x27;]):
+    ax.plot(samples[:, 0], y, lw=2.5, color=color, label=name)
+ax.set_xlabel(&#x27;position&#x27;, fontsize=12)
+ax.margins(x=.025, y=.1)
+ax.legend(frameon=False, ncol=3, loc=&#x27;lower center&#x27;, bbox_to_anchor=(.5, 1))
+
+fig.savefig(&#x27;case-36.png&#x27;, dpi=154, facecolor=&#x27;white&#x27;)
+plt.close(fig)
+</code></pre></div>
+    <div class="actions"><a id="script" class="btn" data-tag="36" href="plots/report-36.py" download>下载绘图代码 ↓</a>
+    <a href="plots/input-36.json" download>方程 JSON ↓</a><a href="plots/case-36.png" download>PNG ↓</a>
+    <a class="noteLink" href="plots/case-36.html">查看脚本生成的报告 ↗</a></div></section></article></main>
+<footer id="join" class="wrap"><div><a class="brand" href="index.html"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg>PINOsolve</a><p>© 2026 yeye　·　Alpha</p></div><div><b>学术交流与合作</b><p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a><br><a href="mailto:aulivier0326@gmail.com">aulivier0326@gmail.com</a></p></div>
+<div><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><p><a href="https://lyc-yeye.github.io/">个人主页 ↗</a></p></div></footer></body></html>

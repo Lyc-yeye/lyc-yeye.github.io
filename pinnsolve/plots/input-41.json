@@ -1,0 +1,85 @@
+{
+  "variables": [
+    "t",
+    "x"
+  ],
+  "unknowns": [
+    "pressure",
+    "dens",
+    "u"
+  ],
+  "domain": {
+    "x": [
+      -2,
+      2
+    ],
+    "t": [
+      0.17,
+      0.29
+    ]
+  },
+  "parameters": {
+    "k": 1.4
+  },
+  "equations": [
+    "D(dens,t)+D(dens*u,x)=0",
+    "D(dens*u,t)+D(dens*u**2+pressure,x)=0",
+    "D(pressure/(k-1)+dens*u**2/2,t)+D(u*(k*pressure/(k-1)+dens*u**2/2),x)=0"
+  ],
+  "conditions": [
+    {
+      "on": {
+        "t": 0.17
+      },
+      "equation": "dens=1.2+(0.85-1.2)*step(x-(0.15))"
+    },
+    {
+      "on": {
+        "x": -2
+      },
+      "equation": "D(dens,x)=0"
+    },
+    {
+      "on": {
+        "x": 2
+      },
+      "equation": "D(dens,x)=0"
+    },
+    {
+      "on": {
+        "t": 0.17
+      },
+      "equation": "u=0.1+(-0.12-0.1)*step(x-(0.15))"
+    },
+    {
+      "on": {
+        "x": -2
+      },
+      "equation": "D(u,x)=0"
+    },
+    {
+      "on": {
+        "x": 2
+      },
+      "equation": "D(u,x)=0"
+    },
+    {
+      "on": {
+        "t": 0.17
+      },
+      "equation": "pressure=12+(0.012-12)*step(x-(0.15))"
+    },
+    {
+      "on": {
+        "x": -2
+      },
+      "equation": "D(pressure,x)=0"
+    },
+    {
+      "on": {
+        "x": 2
+      },
+      "equation": "D(pressure,x)=0"
+    }
+  ]
+}
